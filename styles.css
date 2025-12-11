@@ -1,0 +1,135 @@
+p {
+  text-align: justify;
+  font-size: 0.9em;
+}
+
+p > code {
+  font-size: 0.9em;
+}
+
+pre > code {
+  font-size: 1em;
+}
+
+ul > li {
+  /* margin-bottom: 5px; */
+  font-size: 0.9em;
+}
+
+.quarto-cover-image {
+  margin-top: 5px;
+  border: 0.1px solid #b4b4b4ff; 
+  box-shadow: 1px 2px 1px #929292ff;
+  max-width: 35%;
+  float: right;
+  margin-right: 0px;
+  margin-left: 20px;
+}
+
+.sidebar-title > a{
+  font-size: 1.2em;
+  font-weight: bold;
+  color: #444444;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.sidebar-navigation {
+  padding-left: 5px;
+}
+
+.sidebar-menu-container {
+  min-width: 247px;
+}
+
+/* *** Kustomisasi Penomoran "Step" Anda *** */
+
+/* Mengatur agar "Step" dan nomornya tetap tebal (bold) */
+#quarto-sidebar .chapter-number {
+  font-weight: 700 !important; 
+  color: #555555; 
+}
+.chapter-number::before {
+  content: "Step ";
+}
+.chapter-number::after {
+  content: ":"; 
+}
+
+/* ---------------------------------------------------- */
+
+/* 1. Judul Chapter Reguler (Dibuat NORMAL) */
+/* Kita targetkan tautan bab yang berada di dalam bagian (section). 
+   Ini mencakup semua Chapter bernomor/tidak bernomor di dalam Part. */
+#quarto-sidebar .sidebar-section a.sidebar-item-text {
+    font-weight: normal; 
+    /* font-family: 'Arial', sans-serif; */
+    color: #555555ff; 
+}
+
+
+/* 2. Judul PART (Dibuat BOLD) */
+/* Menargetkan tautan Part yang memiliki fungsi collapse (tombol buka/tutup). 
+   Ini adalah cara paling spesifik untuk membedakan Part dari Chapter. */
+#quarto-sidebar a[data-bs-toggle="collapse"] { 
+    font-weight: 800; /* TEBAL (Bold) dengan otoritas penuh */
+    /* font-family: 'Georgia', serif;  */
+    color: #949494ff; 
+    font-size: 1.1em; 
+    margin-top: 5px;
+    /* text-transform: uppercase;  */
+}
+
+
+/* 3. Halaman Khusus Tingkat Atas (Preface, References, Appendix) - Dibuat BOLD */
+/* Halaman ini adalah tautan (<a>) yang berada di luar elemen .sidebar-section.
+   Kita targetkan item sidebar yang tidak berada dalam daftar .sidebar-section. */
+#quarto-sidebar > div > ul > li.sidebar-item > .sidebar-item-container > a {
+    /* Kita pastikan yang ini menimpa aturan normal di atas. */
+    font-weight: 800; /* TEBAL (Bold) */
+    font-size: 1.1em; 
+    color: #999999ff;
+}
+#quarto-sidebar .sidebar-item-container > a:hover {
+    color: #0056b3; /* Warna saat hover */
+    font-weight: bold;
+}
+
+/* ================================================ */
+/* DARK MODE SUPPORT UNTUK SIDEBAR */
+/* ================================================ */
+
+/* Dark mode untuk sidebar title */
+body.quarto-dark .sidebar-title > a {
+  color: #e0e0e0;
+}
+
+/* Dark mode untuk chapter number (Step) */
+body.quarto-dark #quarto-sidebar .chapter-number {
+  color: #b0b0b0;
+}
+
+/* Dark mode untuk judul Chapter reguler */
+body.quarto-dark #quarto-sidebar .sidebar-section a.sidebar-item-text {
+  color: #d0d0d0;
+}
+
+/* Dark mode untuk judul PART */
+body.quarto-dark #quarto-sidebar a[data-bs-toggle="collapse"] {
+  color: #a0a0a0;
+}
+
+/* Dark mode untuk halaman khusus tingkat atas */
+body.quarto-dark #quarto-sidebar > div > ul > li.sidebar-item > .sidebar-item-container > a {
+  color: #b0b0b0;
+}
+
+/* Dark mode untuk hover state */
+body.quarto-dark #quarto-sidebar .sidebar-item-container > a:hover {
+  color: #66b3ff; /* Warna biru lebih terang untuk dark mode */
+}
+
+/* Dark mode untuk active/current page */
+body.quarto-dark #quarto-sidebar .sidebar-item .active {
+  color: #ffffff;
+}

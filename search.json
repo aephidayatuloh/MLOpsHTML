@@ -1,0 +1,874 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "MLOps with R",
+    "section": "",
+    "text": "Preface\nWelcome to “MLOps with R: Practical End-to-End Machine Learning Projects”, a comprehensive guide to building and deploying machine learning models using R as main tool. This book is designed for data scientists, machine learning engineers, and anyone interested in learning about the end-to-end process of machine learning projects.\nIn this book, we will cover the entire machine learning lifecycle, from data preparation and model development to deployment and monitoring. We will explore various techniques and best practices for each stage of the process, with a focus on using R and its ecosystem of packages to streamline and automate workflows.\nI hope you find this book to be a valuable resource on your journey to learn more about build and deploy ML model.\n\n\nAbout this book\nThis book is intended to be a step-by-step guide for building and deploying machine learning models using R. It covers the entire machine learning lifecycle, from data preparation and model development to deployment and monitoring. The book is structured into chapters, each focusing on a specific aspect of the machine learning process. The chapters include practical examples and code snippets to help readers understand the concepts and techniques being discussed. It is intended to be a resource for anyone interested in learning more about these subjects. The content is organized into chapters, each focusing on a specific topic. The chapters are written in a conversational style, making them accessible to readers of all levels of expertise. The book is continuously updated with new content, so be sure to check back often for the latest information. Whether you are a beginner looking to get started in data science or an experienced professional seeking to expand your knowledge, this book has something for everyone.\nThe use case study in this book we will build machine learning model to predict customer churn using a publicly available dataset. We will walk through the entire process of building and deploying the model, from data preparation and feature engineering to model training and evaluation, to deployment and monitoring. The code snippets provided are intended to be illustrative and educational, and may not be suitable for production use without further modification.\n\n\nContributors\n\nAep Hidayatuloh - Author\n\n\n\nUpdate Log\n\n2025-09-28: Update Introduction chapter.\n2025-09-19: Update Modeling chapter.\n\n2025-09-14: Initial commit of the book. Add Introduction, Data Preparation, Model Development, Versioning, Model Deployment, and Model Monitoring chapters.\n\n\n\nLicense\nThis book is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License. You are free to share and adapt the material, provided you give appropriate credit, do not use it for commercial purposes, and indicate if changes were made. For more details, please refer to the license terms.\n\n\nContact\nIf you have any questions, comments, or suggestions regarding this book, please feel free to reach out to me at aephiday25@gmail.com.\nYou can also connect with me on LinkedIn or follow me on Twitter. I would love to hear from you and engage in discussions about the topics covered in this book. Your feedback is invaluable and helps me improve the content for future editions. Thank you for your interest in this book, and I look forward to connecting with you! Thank you for reading!\n\n\nHow to cite this book\nIf you would like to cite this book in your work, please use the following format:\nHidayatuloh, A. (2025). MLOps with R: End-to-End Machine Learning Projects. Bookdown. https://bookdown.org/aepstk/mlopsr/ (accessed on [date]).\n\n\nHow to contribute\nIf you would like to contribute to this book, please follow these steps:\n\nFork the repository on GitHub.\n\nClone your forked repository to your local machine.\n\nCreate a new branch for your changes.\n\nMake your changes and commit them with clear and descriptive messages.\n\nPush your changes to your forked repository.\n\nCreate a pull request to the main repository, describing the changes you have made.\n\nPlease ensure that your contributions adhere to the following guidelines:\n\nFollow the existing style and formatting of the book.\n\nProvide clear and concise explanations for any new content.\n\nInclude references and citations for any external sources used.\n\nTest any code snippets to ensure they work as intended.\n\nI will review your pull request and provide feedback or merge it into the main repository as appropriate. Thank you for your interest in contributing to this book! Your contributions help make it a better resource for everyone.\n\n\nErrata\nIf you find any errors or inaccuracies in this book, please report them by opening an issue on the GitHub repository. Please provide a clear description of the error, including the chapter and section where it occurs, as well as any relevant context or suggestions for correction. I will review the reported issues and make necessary corrections in future updates of the book. Your feedback is greatly appreciated and helps ensure the accuracy and quality of the content. Thank you for helping to improve this book!\n\n\nAcknowledgments\nI would like to express my sincere gratitude to all those who have contributed to the creation of this book. First and foremost, I would like to thank my family and friends for their unwavering support and encouragement throughout the writing process. Their belief in me has been a constant source of motivation. I would also like to thank my professors, colleagues and mentors who have shared their knowledge and expertise with me. Their insights and feedback have been invaluable in shaping the content of this book. I am also grateful to the authors and contributors of so many great R packages that used in this book, various online communities and forums where I have found inspiration and learned from others in the field. Finally, I would like to thank my readers for their interest in this book. Your support means the world to me, and I hope that you find the content to be informative and engaging. Thank you all for being a part of this journey!",
+    "crumbs": [
+      "Preface"
+    ]
+  },
+  {
+    "objectID": "introduction.html",
+    "href": "introduction.html",
+    "title": "Introduction",
+    "section": "",
+    "text": "What is MLOps & why is it important?\nThis book is intended for beginners on data practitioners, data scientists, and machine learning engineers who want to understand and implement MLOps practices using the R programming language.\nThis book will provide step-by-step guidance on how to develop, implement, and maintain ML models with the MLOps approach, as well as how to integrate those models into production systems. In addition, we’ll also explore various R tools and packages that are popular in the MLOps ecosystem, such as tidymodels, vetiver, plumber, pins, and Git. By understanding and mastering MLOps practices, readers will be able to improve the productivity, collaboration, and quality of the machine learning models they develop. Let’s start our journey in the world of MLOps with R!\nMachine Learning Operations (MLOps) merupakan praktik gabungan antara machine learning (ML) dengan operasi IT (DevOps) untuk mengelola siklus hidup model ML secara efisien. MLOps mencakup otomatisasi, pemantauan, dan pengelolaan model ML dari pengembangan hingga produksi. Tujuannya adalah untuk meningkatkan kolaborasi antara tim data science (atau ML engineer) dan tim operasi, serta memastikan bahwa model ML dapat diandalkan, skalabel, dan mudah dipelihara. MLOps penting karena membantu mengatasi tantangan yang sering dihadapi dalam penerapan model ML, seperti perubahan data, kebutuhan untuk pembaruan model, dan integrasi dengan sistem yang ada. Dengan MLOps, organisasi dapat mempercepat waktu ke pasar untuk solusi berbasis ML, meningkatkan kualitas model, dan mengurangi risiko kegagalan dalam produksi.\nSistem produksi adalah lingkungan di mana model ML dijalankan secara nyata untuk melayani pengguna akhir atau aplikasi bisnis. Ini bisa berupa aplikasi web, layanan backend, atau sistem internal yang menggunakan model ML untuk membuat prediksi atau keputusan otomatis. Dalam konteks MLOps, produksi adalah tahap di mana model yang telah dikembangkan dan diuji di lingkungan pengembangan (development) diterapkan ke dalam sistem yang digunakan secara langsung oleh pengguna atau proses bisnis. Produksi menuntut model untuk beroperasi dengan andal, efisien, dan sesuai dengan kebutuhan bisnis, serta harus mampu menangani beban kerja yang bervariasi dan skala yang besar. Oleh karena itu, MLOps fokus pada memastikan bahwa model ML dapat diintegrasikan dengan lancar ke dalam sistem produksi, dipantau secara terus-menerus, dan diperbarui sesuai kebutuhan untuk menjaga kinerjanya tetap optimal.\nMLOps pada dasarnya adalah jembatan yang menghubungkan dunia eksperimen data science dengan realitas operasional IT. Jika tim data scientist berfokus pada pembangunan, pelatihan, dan evaluasi model di lingkungan lab yang terkendali atau di laptop masing-masing, maka tim IT berfokus pada memastikan sistem berjalan dengan andal dan efisien di dunia nyata. MLOps menggabungkan praktik terbaik dari kedua disiplin ilmu ini—metodologi agile dan kolaborasi dari DevOps (Development and Operations) dengan alur kerja khusus machine learning. Tujuannya adalah untuk menciptakan siklus hidup (lifecycle) yang mulus, berulang, dan terotomasi untuk model ML, mulai dari saat ide muncul hingga model tersebut digunakan oleh jutaan orang. Hal ini mengubah proses manual yang rawan kesalahan menjadi alur kerja yang dapat diandalkan, sehingga perusahaan bisa fokus pada inovasi, bukan pada perbaikan masalah.\nPentingnya MLOps menjadi sangat jelas ketika kita melihat tantangan yang dihadapi oleh perusahaan dalam menerapkan ML atau AI. Tanpa MLOps, model yang telah berhasil dikembangkan di lab atau laptop data scientist sering kali gagal saat diintegrasikan ke dalam sistem produksi. Masalah umum yang muncul adalah perbedaan versi library, data yang berubah seiring waktu (data drift), atau model yang performanya menurun setelah digunakan (model decay). MLOps mengatasi masalah ini dengan menyediakan kerangka kerja untuk mengotomatisasi seluruh siklus hidup model. Termasuk otomatisasi testing, penyebaran (deployment), pemantauan kinerja model secara real-time, dan pembaruan model secara otomatis. Dengan pemantauan yang ketat, tim bisa mendeteksi penurunan kinerja model dengan cepat dan mengambil tindakan korektif, seperti melatih ulang model dengan data baru, untuk memastikan model tetap akurat dan relevan.\nPada akhirnya, adopsi MLOps bukan hanya tentang efisiensi teknis, tetapi juga tentang nilai bisnis yang dihasilkannya. Dengan alur kerja yang terotomasi dan andal, perusahaan dapat mempersingkat waktu dari pengembangan model hingga implementasinya secara signifikan, yang dikenal sebagai time-to-market. Hal ini memungkinkan mereka untuk lebih cepat memanfaatkan peluang pasar dan merespons kebutuhan pelanggan. Lebih dari itu, MLOps meningkatkan kolaborasi lintas tim, memecah sekat antara data scientist, engineer, dan tim operasi, yang sering kali menjadi hambatan dalam proyek ML atau AI. Dengan MLOps, organisasi dapat membangun budaya yang didorong oleh data dan didukung oleh praktik operasional yang kuat, memastikan bahwa setiap investasi dalam machine learning memberikan hasil yang maksimal dan berkelanjutan.",
+    "crumbs": [
+      "Foundations",
+      "Introduction"
+    ]
+  },
+  {
+    "objectID": "introduction.html#siklus-hidup-ml-tradisional-vs-mlops",
+    "href": "introduction.html#siklus-hidup-ml-tradisional-vs-mlops",
+    "title": "Introduction",
+    "section": "Siklus Hidup ML Tradisional vs MLOps",
+    "text": "Siklus Hidup ML Tradisional vs MLOps\nSiklus hidup ML tradisional biasanya melibatkan beberapa tahap utama, termasuk pengumpulan data, pembersihan data, eksplorasi data, pemodelan, evaluasi model, dan penerapan model. Namun, siklus hidup ini sering kali bersifat linier dan tidak memperhitungkan kebutuhan untuk pembaruan model atau perubahan data yang terjadi setelah model diterapkan. Selain itu, dalam pendekatan tradisional, tim data science dan tim operasi sering bekerja secara terpisah, yang dapat menyebabkan kesenjangan komunikasi dan kolaborasi.\nBagi yang pernah belajar di kuliah atau ikut kursus machine learning, mungkin sudah familiar dengan siklus hidup ML tradisional. Biasanya, proses ini dimulai dengan pengumpulan data, diikuti oleh pembersihan dan eksplorasi data untuk memahami pola dan karakteristiknya. Setelah itu, data scientist akan membangun dan melatih model menggunakan berbagai algoritma machine learning, kemudian mengevaluasi performa model tersebut menggunakan metrik yang sesuai. Sering kali di kelas, pembelajaran kita berhenti di tahap evaluasi model. Paling jauh sampai ekspor model terbaik ke dalam bentuk file. Namun, dalam praktik nyata, langkah selanjutnya adalah penerapan model ke dalam lingkungan produksi. Ini adalah tahapan krusial dan sering kali menjadi tantangan tersendiri agar model ML dapat digunakan.\n\n\n\nMLOps Lifecycle\n\n\nMLOps, di sisi lain, memperkenalkan pendekatan yang lebih iteratif dan kolaboratif untuk siklus hidup ML. Dalam MLOps, model ML tidak hanya dikembangkan dan diterapkan, tetapi juga dipantau secara terus-menerus untuk memastikan kinerjanya tetap optimal. MLOps mencakup otomatisasi proses seperti pelatihan ulang (re-training) model, pengujian, dan penerapan, yang memungkinkan tim untuk merespons perubahan data atau kebutuhan bisnis dengan cepat. Selain itu, MLOps menekankan pentingnya kolaborasi antara tim data science dan tim operasi, yang membantu mengurangi kesenjangan komunikasi dan memastikan bahwa model ML dapat diintegrasikan dengan lancar ke dalam sistem yang ada. Dengan demikian, MLOps memungkinkan organisasi untuk mengelola siklus hidup model ML secara lebih efisien dan efektif dibandingkan dengan pendekatan tradisional.",
+    "crumbs": [
+      "Foundations",
+      "Introduction"
+    ]
+  },
+  {
+    "objectID": "introduction.html#tools-utama",
+    "href": "introduction.html#tools-utama",
+    "title": "Introduction",
+    "section": "Tools Utama",
+    "text": "Tools Utama\nUntuk dapat menerapkan praktik MLOps dengan efektif, kita memerlukan berbagai alat dan paket yang dapat mendukung setiap tahap dalam siklus hidup model ML. Alat-alat ini membantu mengotomatisasi proses, meningkatkan kolaborasi antar tim, dan memastikan bahwa model ML dapat diandalkan dan mudah dipelihara. Di luar sana, terdapat banyak alat dan paket yang dapat digunakan untuk MLOps, masing-masing dengan keunggulan dan kekurangan tersendiri. Pilihan alat yang tepat akan bergantung pada kebutuhan spesifik proyek, tim, dan infrastruktur yang digunakan.\nDalam buku ini, kita akan menggunakan berbagai alat dan paket yang populer dalam ekosistem R untuk mendukung praktik MLOps. Beberapa alat utama yang akan kita bahas meliputi:\n\ntidyverse\n\nSebuah koleksi paket R yang dirancang untuk memudahkan manipulasi data, visualisasi, dan analisis statistik. tidyverse menyediakan alat yang konsisten dan intuitif untuk bekerja dengan data dalam format yang rapi (tidy data). Paket ini terdiri dari beberapa paket populer seperti dplyr, ggplot2, tidyr, readr, purrr, dan lain-lain, yang semuanya dirancang untuk bekerja bersama secara harmonis. tidyverse sangat berguna dalam tahap pra-pemrosesan data dan eksplorasi data dalam siklus hidup ML.\n\ntidymodels\n\nSebuah koleksi paket R yang dirancang untuk membuat proses pemodelan statistik dan machine learning menjadi lebih mudah dan konsisten. tidymodels menyediakan alat untuk pra-pemrosesan data, pemilihan model, pelatihan model, dan evaluasi model. Paket ini mengikuti prinsip-prinsip tidyverse, sehingga memudahkan pengguna untuk bekerja dengan data dalam format yang rapi. tidymodels sangat berguna dalam tahap pengembangan model dalam siklus hidup ML. Paket-paket yang termasuk dalam tidymodels antara lain parsnip, recipes, rsample, yardstick, dan workflows.\n\nvetiver\n\nPaket R yang memfasilitasi penyebaran dan manajemen model machine learning. Vetiver memungkinkan pengguna untuk menyimpan, memuat, dan mengelola model ML dengan cara yang terstruktur dan efisien. Vetiver juga menyediakan integrasi dengan berbagai alat dan platform untuk penyebaran model, seperti plumber dan pins. Vetiver sangat berguna dalam tahap penerapan dan pemantauan model dalam siklus hidup ML. vetiver membantu memastikan bahwa model ML dapat diakses dan digunakan secara konsisten di berbagai lingkungan produksi. paket ini juga mendukung versi model, sehingga memudahkan pengguna untuk melacak perubahan dan pembaruan model dari waktu ke waktu. jika kita ingin mengganti model dengan versi yang sebelumnya, kita dapat dengan mudah melakukannya menggunakan vetiver.\n\nplumber\n\nPaket R yang memungkinkan pengguna untuk membuat API web dari fungsi R. Dengan plumber, kita dapat dengan mudah menerapkan model ML sebagai layanan web yang dapat diakses oleh aplikasi lain. Plumber sangat berguna dalam tahap penerapan model dalam siklus hidup ML, karena memungkinkan model untuk diintegrasikan dengan sistem yang ada dan diakses oleh pengguna akhir. Dengan plumber, kita dapat membuat endpoint API yang menerima permintaan prediksi dan mengembalikan hasilnya secara real-time. Plumber merupakan paket yang sangat berguna untuk menerapkan model ML yang dibuat dengan R dalam produksi, karena memungkinkan kita untuk membuat layanan web yang dapat diakses oleh aplikasi lain dengan mudah.\n\npins\n\nPaket R yang digunakan untuk menyimpan dan berbagi data, model, dan artefak lainnya secara efisien. Pins memungkinkan pengguna untuk mengelola versi data dan model dengan mudah. Pins sangat berguna dalam tahap penyimpanan dan manajemen model dalam siklus hidup ML, karena memungkinkan pengguna untuk menyimpan model yang telah dilatih dan mengaksesnya kembali dengan mudah. Pins mendukung berbagai backend penyimpanan, seperti sistem file lokal, GitHub, dan layanan cloud, sehingga memudahkan kolaborasi antar tim. Dengan pins, kita dapat memastikan bahwa model ML dan data yang digunakan selalu tersedia dan dapat diakses oleh anggota tim yang membutuhkannya.\n\nGit\n\nSistem kontrol versi yang digunakan untuk melacak perubahan dalam kode sumber dan berkolaborasi dengan tim. Git memungkinkan kita untuk mengelola versi kode, menggabungkan perubahan, dan bekerja secara kolaboratif dalam proyek MLOps. Git sangat berguna dalam tahap pengembangan dan kolaborasi dalam siklus hidup ML, karena memungkinkan tim untuk bekerja bersama secara efisien dan mengelola perubahan kode dengan mudah. Git juga membantu memastikan bahwa kode yang digunakan untuk membangun dan menerapkan model ML selalu terdokumentasi dengan baik dan dapat dilacak. Anda diharapkan untuk install Git di laptop atau komputer Anda, karena kita akan menggunakan Git untuk mengelola kode sumber dan berkolaborasi dalam proyek MLOps.\n\nGitHub\n\nPlatform hosting untuk proyek Git yang menyediakan fitur tambahan seperti issue tracking, pull requests, dan integrasi dengan alat CI/CD. GitHub memudahkan kolaborasi tim dan manajemen proyek MLOps. GitHub sangat berguna dalam tahap kolaborasi dan manajemen proyek dalam siklus hidup ML, karena memungkinkan tim untuk bekerja bersama secara efisien dan mengelola proyek dengan mudah. Dengan GitHub, kita dapat melacak perubahan kode, mengelola tugas, dan berkolaborasi dengan anggota tim lainnya. Selain itu, GitHub juga menyediakan integrasi dengan berbagai alat CI/CD yang dapat membantu mengotomatisasi proses pengujian dan penerapan model ML. Anda diharapkan untuk membuat akun GitHub, karena kita akan menggunakan GitHub untuk mengelola proyek MLOps dan berkolaborasi dengan anggota tim lainnya.\n\nHugging Face\n\nPlatform yang menyediakan berbagai layanan untuk model machine learning, termasuk model hosting, API, dan integrasi dengan berbagai framework ML. Hugging Face memungkinkan pengguna untuk dengan mudah menerapkan dan mengelola model ML dalam produksi. Hugging Face sangat berguna dalam tahap penerapan dan manajemen model dalam siklus hidup ML, karena menyediakan infrastruktur yang kuat dan skalabel untuk menjalankan model ML. Dengan Hugging Face, kita dapat dengan mudah menerapkan model yang telah dibuat menggunakan R atau framework lain, dan mengaksesnya melalui API yang disediakan. Hugging Face juga menyediakan berbagai alat untuk memantau kinerja model dan mengelola versi model, sehingga memudahkan pengguna untuk menjaga model tetap optimal dan relevan. Dalam konteks buku ini, kita akan menggunakan Hugging Face sebagai platform utama untuk deployment model ML yang telah kita buat. Anda diharapkan untuk membuat akun Hugging Face, karena kita akan menggunakan layanan mereka untuk menerapkan dan mengelola model ML dalam produksi pada buku ini.\n\nDocker (opsional)\n\nPlatform yang memungkinkan pengguna untuk membuat, mengirim, dan menjalankan aplikasi dalam kontainer. Docker membantu memastikan bahwa aplikasi ML dapat dijalankan secara konsisten di berbagai lingkungan. Umumnya digunakan untuk deployment model ML dalam produksi. Meskipun opsional, Docker sangat berguna untuk membuat lingkungan yang terisolasi dan dapat direproduksi. Karena kita akan menggunakan Hugging Face sebagai platform deployment, penggunaan Docker di sini bersifat wajib. Jika Anda sudah familiar dengan Docker, Anda dapat menggunakannya untuk membuat kontainer yang berisi model ML dan dependensinya, sehingga memudahkan penerapan model di berbagai lingkungan produksi. Namun, jika Anda belum familiar dengan Docker atau belum install Docker di laptop atau komputer Anda, Anda dapat mengikuti langkah-langkah pembuatan Docker pada buku ini dan fokus pada penggunaan Hugging Face untuk deployment model ML.\nSelain alat-alat di atas, kita juga akan membahas praktik terbaik dalam penggunaan alat-alat ini untuk mendukung siklus hidup model ML yang efisien dan efektif. Dengan memahami dan menguasai alat-alat ini, pembaca akan dapat mengimplementasikan praktik MLOps yang baik dalam proyek-proyek machine learning mereka.",
+    "crumbs": [
+      "Foundations",
+      "Introduction"
+    ]
+  },
+  {
+    "objectID": "ml_concepts.html",
+    "href": "ml_concepts.html",
+    "title": "Machine Learning",
+    "section": "",
+    "text": "Terminology\nMachine learning (ML) is a subset of artificial intelligence (AI) that focuses on the development of algorithms and statistical models that enable computers to learn from and make predictions or decisions based on data. Unlike traditional programming, where explicit instructions are provided to perform specific tasks, machine learning allows systems to automatically improve their performance through experience. This is achieved by training models on large datasets, allowing them to identify patterns and relationships within the data. Machine learning can be broadly categorized into three main types: Supervised learning, Unsupervised learning, and Reinforcement learning.\nBefore diving into the types of machine learning, it’s important to understand some key terminology commonly used in the field:\nData\nThe raw information used to train and evaluate machine learning models. This can include structured data (e.g., tables) or unstructured data (e.g., images, text). Data is the foundation of machine learning, as models learn patterns and relationships from the data they are trained on. The quality and quantity of data can significantly impact the performance of machine learning models. Data can be collected from various sources, such as databases, sensors, web scraping, or user interactions. We need GOOD data for building a good machine learning model.\nSupervised learning\nA type of machine learning where the model is trained on labeled data, meaning that each input data point is paired with a corresponding output label. The goal is to learn a mapping function from inputs to outputs. Supervised learning is commonly used for tasks such as regression, classification,forecasting and deep learning. This type of learning requires a large amount of labeled data, which can be time-consuming and expensive to obtain. Supervised learning is the most common and widely used type of machine learning and has applications in various fields, including finance, healthcare, marketing, and more.\nUnsupervised learning\nA type of machine learning where the model is trained on unlabeled data, meaning that the input data does not have corresponding output labels. The goal is to identify patterns or structures within the data. This type of learning is useful for tasks such as clustering, dimensionality reduction, and recommendation systems. Unsupervised learning can be more challenging than supervised learning, as there are no predefined labels to guide the learning process. However, it can also be more flexible and adaptable, as it can discover hidden patterns and relationships in the data that may not be apparent through traditional analysis. Unsupervised learning has applications in various fields, including customer segmentation for targeted marketing and recommendation systems in e-commerce.\nReinforcement learning\nA type of machine learning where an agent learns to make decisions by interacting with an environment. The agent receives feedback in the form of rewards or penalties based on its actions, and the goal is to learn a policy that maximizes the cumulative reward over time. This type of learning is commonly used in applications such as game playing (e.g., AlphaGo), robotics, and autonomous vehicles. Reinforcement learning can be more complex than supervised and unsupervised learning, as it involves learning from trial and error and balancing exploration and exploitation. However, it can also be more powerful, as it can learn to make decisions in dynamic and uncertain environments. Key concepts in reinforcement learning include states, actions, rewards, and policies.\nAlgorithm\nA set of rules or instructions that a machine learning model follows to learn from data and make predictions. Machine learning algorithms can be broadly categorized into supervised, unsupervised, and reinforcement learning algorithms. Examples of popular machine learning algorithms include decision trees, random forests, support vector machines (SVM), k-nearest neighbors (KNN), and neural networks. The choice of algorithm depends on the specific problem, data characteristics, and desired outcomes. Different algorithms have different strengths and weaknesses, and selecting the appropriate algorithm is a crucial step in the machine learning process. It is important to understand the underlying principles and assumptions of each algorithm to make informed decisions about their use. So, there are no one-fit-for-all algorithms in machine learning.\nModel\nA mathematical representation of a real-world process that is trained on data to make predictions or decisions. Model is result of training a machine learning algorithm on a dataset. The model learns patterns and relationships within the data and can be used to make predictions on new, unseen data. Models can be evaluated based on their performance using various metrics, such as accuracy, precision, recall, and F1-score. The choice of model depends on the specific problem, data characteristics, and desired outcomes. Different models have different strengths and weaknesses, and selecting the appropriate model is a crucial step in the machine learning process. It is important to understand the underlying principles and assumptions of each model to make informed decisions about their use.\nTraining\nThe process of feeding data into a machine learning algorithm to learn patterns and relationships. This involves optimizing the model’s parameters to minimize the error between predicted and actual outputs. Training is typically done using a subset of the available data, known as the training set. The goal of training is to create a model that can generalize well to new, unseen data. The training process may involve techniques such as cross-validation, regularization, and hyperparameter tuning to improve model performance and prevent overfitting. Training is a crucial step in the machine learning process, as it directly impacts the model’s ability to make accurate predictions.\nTesting\nThe process of evaluating a trained model’s performance on unseen data to assess its generalization ability. This involves using a separate subset of the available data, known as the test set, which was not used during the training process. The goal of testing is to measure how well the model performs on new data and to identify any potential issues, such as overfitting or underfitting. Testing is typically done using various evaluation metrics, such as mean squared error, accuracy, AUC, precision, recall, and F1-score, depending on the specific problem and desired outcomes. Testing is a crucial step in the machine learning process, as it provides insights into the model’s performance and helps guide further improvements.\nFeatures\nThe input variables or attributes used to train a machine learning model. Features can be numerical (e.g., age, income) or categorical. But some algorithms required numerical features only. Term of feature also called by predictor. Feature engineering, which involves selecting, transforming, and creating new features, is a crucial step in the machine learning process. The quality and relevance of features can significantly impact the performance of machine learning models. Techniques such as normalization, standardization, and encoding are often used to preprocess features before training a model. Additionally, feature selection methods can help identify the most important features for a given task, reducing dimensionality and improving model interpretability.\nLabels\nThe target output values that the model is trying to predict in supervised learning. Labels can be categorical (e.g., spam or not spam) or continuous (e.g., house prices). Term of label also called by response, outcome, or target. Label’s value depend on the type of supervised learning task, such as classification or regression. Each value are represents labels for individual data for it row. The labels are used during the training process to guide the model in learning the relationship between input features and output targets. The quality and accuracy of labels are crucial for the success of supervised learning, as incorrect or noisy labels can lead to poor model performance. In some cases, obtaining labeled data can be callenging, time-consuming and expensive, which has led to the development of techniques such as semi-supervised learning and active learning to leverage both labeled and unlabeled data.\nOverfitting\nA situation where a model learns the training data too well, capturing noise and outliers, which leads to poor generalization to new data. Techniques such as cross-validation, regularization, and pruning can help mitigate overfitting. Overfitting is one of many challenging problems in machine learning, and it is important to monitor and address it during the model development process.\nUnderfitting\nA situation where a model is too simple to capture the underlying patterns in the data, resulting in poor performance on both training and test data. Techniques such as increasing model complexity, adding more features, or using different algorithms can help address underfitting. Underfitting is another challenging problem in machine learning, and it is important to monitor and address it during the model development process.",
+    "crumbs": [
+      "Foundations",
+      "Machine Learning"
+    ]
+  },
+  {
+    "objectID": "ml_concepts.html#terminology",
+    "href": "ml_concepts.html#terminology",
+    "title": "Machine Learning",
+    "section": "",
+    "text": "Bias-Variance Tradeoff: The balance between a model’s ability to fit the training data (bias) and its ability to generalize to new data (variance). A model with high bias may underfit, while a model with high variance may overfit.\n\nRegularization: Techniques used to prevent overfitting by adding a penalty to the model’s complexity, encouraging simpler models that generalize better.\n\nHyperparameters: Parameters that are set before the training process and control the learning process of the model.\n\nCross-validation: A technique used to assess the generalization performance of a machine learning model by dividing the dataset into multiple subsets (folds) and training the model on different combinations of these subsets.\n\nEvaluation metrics: Quantitative measures used to assess the performance of a machine learning model, such as accuracy, precision, recall, F1-score, and mean squared error.",
+    "crumbs": [
+      "Foundations",
+      "Machine Learning"
+    ]
+  },
+  {
+    "objectID": "ml_concepts.html#supervised-learning",
+    "href": "ml_concepts.html#supervised-learning",
+    "title": "Machine Learning",
+    "section": "Supervised Learning",
+    "text": "Supervised Learning\nIn supervised learning, the model is trained on a labeled dataset, where each input data point is paired with a corresponding output label. The goal of supervised learning is to learn a mapping function that can predict the output label for new, unseen input data. Common algorithms used in supervised learning include linear regression, logistic regression, decision trees, support vector machines (SVM), and neural networks. Supervised learning is commonly used for tasks such as classification (e.g., spam detection, image recognition) and regression (e.g., predicting house prices, stock prices).\n\nTypes of Supervised Learning\n\nRegression\n\nIn regression tasks, the goal is to predict a continuous output value based on the input data. For example, predicting house prices based on features such as size, location, and number of bedrooms. Common algorithms for regression include linear regression, polynomial regression, and ridge regression. There are also another type of regression that include time series called forecasting. Forecasting is the use of statistical models to predict future values based on historical data. Common algorithms for forecasting include ARIMA, Exponential Smoothing, Prophet, and Long-Short Term Memory.\n\nClassification\n\nIn classification tasks, the goal is to predict a categorical label for each input data point. For example, classifying emails as spam or not spam, or identifying the species of a flower based on its features. Common algorithms for classification include logistic regression, naive bayes,k-nearest neighbor, linear discriminant, decision trees, random forests, and support vector machines (SVM), XGBoost and Neural networks.\nCommon algorithms used in supervised learning are summarized in the table below:\n\n\n\n\n\n\n\n\n\nAlgorithm\nType\nDescription\nExample Use Case\n\n\n\n\nLinear Regression\nRegression\nModels the relationship between a dependent variable and one or more independent variables.\nPredicting house prices, sales forecasting\n\n\nPolynomial Regression\nRegression\nExtends linear regression by modeling the relationship as an nth degree polynomial.\nModeling non-linear relationships\n\n\nRidge Regression\nRegression\nA regularized version of linear regression that adds a penalty for large coefficients.\nPreventing overfitting in high-dimensional data\n\n\nLASSO Regression\nRegression\nSimilar to ridge regression but uses L1 regularization, which can lead to sparse models.\nFeature selection in high-dimensional data\n\n\nLogistic Regression\nClassification\nModels the probability of a binary outcome based on input features.\nSpam detection, customer churn prediction\n\n\nLinear Discriminant Analysis\nClassification\nA statistical method used to find a linear combination of features that best separates classes.\nFace recognition, medical diagnosis\n\n\nk-Nearest Neighbors\nBoth\nClassifies data points based on the majority class of their nearest neighbors.\nRecommender systems, anomaly detection\n\n\nDecision Trees\nBoth\nA tree-like model that splits data based on feature values to make predictions.\nFraud detection, credit scoring\n\n\nRandom Forest\nBoth\nAn ensemble of decision trees that improves accuracy and reduces overfitting.\nCustomer segmentation, stock price prediction\n\n\nXGBoost\nBoth\nAn optimized gradient boosting algorithm that is efficient and effective for large datasets.\nCompetition-winning models, ranking tasks\n\n\nNaive Bayes\nClassification\nA probabilistic classifier based on Bayes’ theorem, assuming independence between features.\nText classification, sentiment analysis\n\n\nSupport Vector Machines\nBoth\nFinds the optimal hyperplane that separates different classes in the feature space.\nImage recognition, text classification\n\n\nNeural Networks\nBoth\nA series of interconnected layers that can model complex relationships in data.\nImage recognition, natural language processing",
+    "crumbs": [
+      "Foundations",
+      "Machine Learning"
+    ]
+  },
+  {
+    "objectID": "ml_concepts.html#unsupervised-learning",
+    "href": "ml_concepts.html#unsupervised-learning",
+    "title": "Machine Learning",
+    "section": "Unsupervised Learning",
+    "text": "Unsupervised Learning\nUnsupervised learning, on the other hand, involves training models on unlabeled data, where the input data does not have corresponding output labels. The goal of unsupervised learning is to identify patterns, structures, or relationships within the data without any prior knowledge of the outcomes. Common algorithms used in unsupervised learning include clustering algorithms (e.g., k-means, hierarchical clustering) and dimensionality reduction techniques (e.g., principal component analysis, t-SNE). Unsupervised learning is often used for tasks such as customer segmentation, anomaly detection, and data visualization.\n\nTypes of Unsupervised Learning\n\nClustering: Clustering algorithms group similar data points together based on their features. For example, customer segmentation can be performed using clustering to identify groups of customers with similar purchasing behaviors. Common clustering algorithms include k-means, hierarchical clustering, and DBSCAN.\nDimensionality Reduction: Dimensionality reduction techniques are used to reduce the number of features in a dataset while preserving its essential structure. This is particularly useful for visualizing high-dimensional data or improving the performance of machine learning algorithms. Common dimensionality reduction techniques include principal component analysis (PCA) and t-distributed stochastic neighbor embedding (t-SNE).\nRecommender Systems: Recommender systems are a type of unsupervised learning that aim to provide personalized recommendations to users based on their preferences and behaviors. Common approaches for building recommender systems include collaborative filtering, content-based filtering, and matrix factorization.",
+    "crumbs": [
+      "Foundations",
+      "Machine Learning"
+    ]
+  },
+  {
+    "objectID": "ml_concepts.html#reinforcement-learning",
+    "href": "ml_concepts.html#reinforcement-learning",
+    "title": "Machine Learning",
+    "section": "Reinforcement Learning",
+    "text": "Reinforcement Learning\nReinforcement learning is a type of machine learning where an agent learns to make decisions by interacting with an environment. The agent receives feedback in the form of rewards or penalties based on its actions, and the goal is to learn a policy that maximizes the cumulative reward over time. Reinforcement learning is commonly used in applications such as game playing (e.g., AlphaGo), robotics, and autonomous vehicles. Key concepts in reinforcement learning include states, actions, rewards, and policies.",
+    "crumbs": [
+      "Foundations",
+      "Machine Learning"
+    ]
+  },
+  {
+    "objectID": "ml_concepts.html#key-concepts-in-machine-learning",
+    "href": "ml_concepts.html#key-concepts-in-machine-learning",
+    "title": "Machine Learning",
+    "section": "Key Concepts in Machine Learning",
+    "text": "Key Concepts in Machine Learning\nIn addition to the types of machine learning, there are several key concepts that are important to understand when working with machine learning models:\n\nTraining and Testing Data: In machine learning, the dataset is typically divided into two main subsets: training data and testing data. The training data is used to train the model, while the testing data is used to evaluate the model’s performance on unseen data. This helps to assess the model’s generalization ability and prevent overfitting. A common practice is to use a 70-80% split for training data and 20-30% for testing data. Additionally, a validation set may be used during the training process to tune hyperparameters and select the best model.\n\nFeatures: Features are the individual measurable properties or characteristics of the input data that are used to train the model. Feature engineering, which involves selecting, transforming, and creating new features, is a crucial step in the machine learning process.\n\nLabels: Labels are the target output values that the model is trying to predict in supervised learning. In classification tasks, labels are categorical (e.g., spam or not spam), while in regression tasks, labels are continuous (e.g., house prices).\n\nAlgorithms: Algorithms are the mathematical models and techniques used to learn patterns from data. Different algorithms have different strengths and weaknesses, and the choice of algorithm depends on the specific problem, data characteristics, and desired outcomes.\n\nModel Training: Model training is the process of feeding the input data and corresponding output labels (in supervised learning) into the machine learning algorithm to learn the underlying patterns and relationships. This involves optimizing the model’s parameters to minimize the error between predicted and actual outputs.\n\nOverfitting and Underfitting: Overfitting occurs when a model learns the training data too well, capturing noise and outliers, which leads to poor generalization to new data. Underfitting occurs when a model is too simple to capture the underlying patterns in the data, resulting in poor performance on both training and test data. Techniques such as cross-validation, regularization, and pruning can help mitigate overfitting and underfitting.\n\nEvaluation Metrics: Evaluation metrics are used to assess the performance of machine learning models. Common metrics for classification tasks include accuracy, precision, recall, F1-score, and area under the ROC curve (AUC-ROC). For regression tasks, common metrics include mean absolute error (MAE), mean squared error (MSE), and R-squared. The choice of evaluation metric depends on the specific problem and the desired outcomes.\n\nHyperparameter Tuning: Hyperparameters are parameters that are set before the training process and control the learning process of the model. Examples of hyperparameters include learning rate, number of hidden layers in a neural network, and regularization strength. Hyperparameter tuning involves searching for the optimal combination of hyperparameters to improve model performance, often using techniques such as grid search or random search.\n\nCross-Validation: Cross-validation is a technique used to assess the generalization performance of a machine learning model. It involves dividing the dataset into multiple subsets (folds) and training the model on different combinations of these subsets while evaluating its performance on the remaining subset. This helps to reduce overfitting and provides a more robust estimate of model performance.\n\nEnsemble Learning: Ensemble learning involves combining multiple machine learning models to improve overall performance. Common ensemble techniques include bagging (e.g., Random Forest), boosting (e.g., Gradient Boosting, AdaBoost), and stacking. Ensemble methods can help reduce variance and bias, leading to more accurate and robust predictions.\n\nDeep Learning: Deep learning is a subset of machine learning that focuses on neural networks with multiple layers (deep neural networks). Deep learning has been particularly successful in tasks such as image recognition, natural language processing, and speech recognition. Popular deep learning architectures include convolutional neural networks (CNNs) for image data and recurrent neural networks (RNNs) for sequential data.\n\nTransfer Learning: Transfer learning involves leveraging pre-trained models on large datasets and fine-tuning them for specific tasks with smaller datasets. This approach can significantly reduce training time and improve performance, especially when data is limited. Transfer learning is commonly used in computer vision and natural language processing tasks.\n\nData Preprocessing: Data preprocessing is a crucial step in the machine learning pipeline that involves cleaning, transforming, and preparing the data for model training. This includes handling missing values, encoding categorical variables, scaling numerical features, and splitting the dataset into training and test sets. Proper data preprocessing can significantly impact model performance and generalization.\n\nModel Deployment: Model deployment is the process of integrating a trained machine learning model into a production environment where it can make predictions on new data. This involves considerations such as scalability, latency, and monitoring to ensure the model performs well in real-world scenarios. Common deployment methods include REST APIs, batch processing, and edge deployment.\n\nEthics and Fairness: As machine learning models are increasingly used in decision-making processes, it is essential to consider ethical implications and fairness. This includes addressing biases in the data, ensuring transparency in model decisions, and adhering to regulations and guidelines related to data privacy and security.\n\nExplainability: Explainability refers to the ability to understand and interpret the decisions made by machine learning models. This is particularly important in high-stakes applications such as healthcare and finance, where stakeholders need to trust and validate model predictions. Techniques for improving explainability include feature importance analysis, SHAP values, and LIME (Local Interpretable Model-agnostic Explanations).\n\nContinuous Learning: Continuous learning involves updating and retraining machine learning models as new data becomes available. This is particularly important in dynamic environments where data distributions may change over time (concept drift). Continuous learning helps ensure that models remain accurate and relevant in changing conditions.\n\nData Augmentation: Data augmentation is a technique used to artificially increase the size of a training dataset by creating modified versions of existing data points. This is particularly useful in scenarios where data is limited, such as image classification tasks. Common data augmentation techniques include rotation, flipping, cropping, and color adjustments. Data augmentation can help improve model generalization and reduce overfitting.\n\nBatch vs. Online Learning: Batch learning involves training a machine learning model on the entire dataset at once, while online learning involves updating the model incrementally as new data points arrive. Online learning is particularly useful in scenarios where data is continuously generated, such as in streaming applications. The choice between batch and online learning depends on the specific use case and data availability.\n\nActive Learning: Active learning is a machine learning approach where the model can query a human annotator to label new data points that it is uncertain about. This is particularly useful in scenarios where labeled data is scarce or expensive to obtain. Active learning helps improve model performance by focusing on the most informative data points for training.\n\nSemi-Supervised Learning: Semi-supervised learning is a hybrid approach that combines both labeled and unlabeled data for training machine learning models. This approach is particularly useful when obtaining labeled data is expensive or time-consuming, while unlabeled data is abundant. Semi-supervised learning can help improve model performance by leveraging the information contained in the unlabeled data.\n\nCurriculum Learning: Curriculum learning is a training strategy where the model is exposed to easier examples first and gradually introduced to more complex examples. This approach mimics the way humans learn and can help improve model convergence and performance, particularly in deep learning scenarios.\n\nMeta-Learning: Meta-learning, also known as “learning to learn,” is a machine learning approach where the model learns from multiple tasks and adapts quickly to new tasks with limited data. Meta-learning is particularly useful in scenarios where data for new tasks is scarce, and it can help improve model generalization across different domains.\n\nFederated Learning: Federated learning is a distributed machine learning approach where models are trained across multiple decentralized devices or servers while keeping the data localized. This approach helps address privacy concerns and reduces the need for data transfer, making it suitable for applications such as mobile devices and IoT.\n\nSelf-Supervised Learning: Self-supervised learning is a machine learning approach where the model learns to predict parts of the input data from other parts, without relying on labeled data. This approach has gained popularity in recent years, particularly in natural language processing and computer vision, as it allows models to learn useful representations from large amounts of unlabeled data.\n\nCatastrophic Forgetting: Catastrophic forgetting refers to the phenomenon where a machine learning model forgets previously learned information when trained on new data. This is particularly relevant in scenarios involving continual learning or transfer learning. Techniques such as rehearsal, regularization, and architectural changes can help mitigate catastrophic forgetting.\n\nImbalanced Data: Imbalanced data refers to situations where the classes in a classification problem are not represented equally, leading to biased model performance. Techniques such as resampling (oversampling or undersampling), synthetic data generation (e.g., SMOTE), and using appropriate evaluation metrics (e.g., precision-recall curve) can help address issues related to imbalanced data.\n\nMulti-Task Learning: Multi-task learning is a machine learning approach where a single model is trained to perform multiple related tasks simultaneously. This approach can help improve model performance by leveraging shared representations and knowledge across tasks, leading to better generalization and reduced overfitting.\n\nZero-Shot and Few-Shot Learning: Zero-shot learning refers to the ability of a model to recognize and classify objects or concepts that it has never seen during training, based on their attributes or relationships to known classes. Few-shot learning, on the other hand, involves training models to learn new tasks with only a few labeled examples. Both approaches are particularly useful in scenarios where data for new classes is scarce or unavailable.\n\nGraph Neural Networks (GNNs): Graph neural networks are a type of neural network designed to work with graph-structured data. GNNs can capture the relationships and dependencies between nodes in a graph, making them suitable for tasks such as social network analysis, recommendation systems, and molecular property prediction.\n\nAttention Mechanisms: Attention mechanisms are techniques used in neural networks to focus on specific parts of the input data when making predictions. Attention mechanisms have been particularly successful in natural language processing tasks, such as machine translation and text summarization, as they allow models to capture long-range dependencies and context.\n\nGenerative Models: Generative models are a class of machine learning models that learn to generate new data samples that resemble the training data. Common generative models include Generative Adversarial Networks (GANs) and Variational Autoencoders (VAEs). Generative models have applications in image synthesis, data augmentation, and unsupervised learning.\n\nNeural Architecture Search (NAS): Neural architecture search is an automated process for designing neural network architectures. NAS algorithms search through a predefined space of possible architectures to find the optimal design for a specific task, often leading to improved performance compared to manually designed architectures.\nExplainable AI (XAI): Explainable AI refers to techniques and methods that make the decisions and predictions of machine learning models more interpretable and understandable to humans. XAI is particularly important in high-stakes applications where transparency and trust are crucial, such as healthcare and finance. Techniques for explainable AI include rule-based systems, decision trees, and model-agnostic methods like LIME and SHAP.\n\nHybrid Models: Hybrid models combine different machine learning techniques or architectures to leverage their strengths and mitigate their weaknesses. For example, a hybrid model might combine a decision tree with a neural network to improve interpretability while maintaining high performance. Hybrid models can be particularly useful in complex tasks that require multiple types of reasoning or representation.\n\nAutoML: Automated machine learning (AutoML) refers to the use of automated tools and techniques to streamline the process of building, training, and deploying machine learning models. AutoML platforms can help automate tasks such as data preprocessing, feature selection, model selection, and hyperparameter tuning, making it easier for non-experts to develop machine learning solutions.\n\nData Privacy: Data privacy is a critical consideration in machine learning, particularly when dealing with sensitive or personal data. Techniques such as differential privacy, federated learning, and secure multi-party computation can help protect data privacy while still enabling effective model training and deployment.\n\nSynthetic Data Generation: Synthetic data generation involves creating artificial data that mimics the statistical properties of real-world data. This can be useful for augmenting training datasets, testing algorithms, and preserving privacy when sharing data. Techniques for synthetic data generation include generative models like GANs and VAEs, as well as rule-based approaches.\n\nModel Compression: Model compression techniques aim to reduce the size and complexity of machine learning models while maintaining their performance. This is particularly important for deploying models on resource-constrained devices, such as mobile phones or IoT devices. Common model compression techniques include pruning, quantization, and knowledge distillation.\n\nTime Series Analysis: Time series analysis involves the study of data points collected or recorded at specific time intervals. Machine learning techniques for time series analysis include autoregressive models, moving averages, and recurrent neural networks (RNNs). Time series analysis is commonly used in applications such as stock price prediction, weather forecasting, and demand forecasting.\n\nNatural Language Processing (NLP): Natural language processing is a subfield of machine learning that focuses on the interaction between computers and human language. NLP techniques include text classification, sentiment analysis, named entity recognition, and machine translation. Popular NLP models include transformers, such as BERT and GPT.\n\nComputer Vision: Computer vision is a subfield of machine learning that focuses on enabling computers to interpret and understand visual information from images or videos. Common computer vision tasks include image classification, object detection, image segmentation, and facial recognition. Popular computer vision models include convolutional neural networks (CNNs) and vision transformers (ViTs).\n\nRecommender Systems: Recommender systems are machine learning models that provide personalized recommendations to users based on their preferences and behavior. Common techniques used in recommender systems include collaborative filtering, content-based filtering, and matrix factorization. Recommender systems are widely used in e-commerce, streaming services, and social media platforms.\n\nAnomaly Detection: Anomaly detection involves identifying unusual patterns or outliers in data that do not conform to expected behavior. Machine learning techniques for anomaly detection include clustering, density estimation, and autoencoders. Anomaly detection is commonly used in applications such as fraud detection, network security, and predictive maintenance.\n\nReinforcement Learning: Reinforcement learning is a type of machine learning where an agent learns to make decisions by interacting with an environment. The agent receives feedback in the form of rewards or penalties based on its actions, and the goal is to learn a policy that maximizes the cumulative reward over time. Reinforcement learning is commonly used in applications such as game playing (e.g., AlphaGo), robotics, and autonomous vehicles. Key concepts in reinforcement learning include states, actions, rewards, and policies.\n\nMulti-Agent Systems: Multi-agent systems involve multiple interacting agents that can cooperate or compete to achieve their goals. Machine learning techniques for multi-agent systems include reinforcement learning, game theory, and swarm intelligence. Multi-agent systems have applications in areas such as robotics, traffic management, and distributed problem-solving.\n\nCausal Inference: Causal inference involves identifying and estimating causal relationships between variables in a dataset. This is particularly important for understanding the impact of interventions and making informed decisions. Machine learning techniques for causal inference include propensity score matching, instrumental variables, and causal graphs.\n\nBayesian Methods: Bayesian methods involve using Bayes’ theorem to update the probability of a hypothesis based on new evidence. Bayesian techniques are commonly used in machine learning for tasks such as classification, regression, and clustering. Examples of Bayesian models include Naive Bayes, Bayesian networks, and Gaussian processes.\n\nEvolutionary Algorithms: Evolutionary algorithms are optimization techniques inspired by the process of natural selection. These algorithms use mechanisms such as mutation, crossover, and selection to evolve a population of candidate solutions over generations. Evolutionary algorithms are commonly used in machine learning for tasks such as hyperparameter tuning and neural architecture search.\n\nSwarm Intelligence: Swarm intelligence is a collective behavior of decentralized, self-organized systems, typically inspired by biological systems such as ant colonies or bird flocking. Swarm intelligence techniques, such as particle swarm optimization and ant colony optimization, can be used in machine learning for optimization tasks and problem-solving.\n\nQuantum Machine Learning: Quantum machine learning is an emerging field that combines quantum computing with machine learning techniques. Quantum algorithms, such as quantum support vector machines and quantum neural networks, have the potential to solve certain machine learning problems more efficiently than classical algorithms. However, quantum machine learning is still in its early stages of development and research.\n\nHuman-in-the-Loop: Human-in-the-loop refers to the integration of human expertise and feedback into the machine learning process. This can involve tasks such as data labeling, model validation, and decision-making. Human-in-the-loop approaches can help improve model performance, ensure ethical considerations, and enhance interpretability.\n\nContinual Learning: Continual learning, also known as lifelong learning, involves training machine learning models to learn from a continuous stream of data while retaining previously acquired knowledge. This is particularly important in dynamic environments where data distributions may change over time (concept drift). Techniques for continual learning include elastic weight consolidation, memory replay, and progressive networks.\n\nConcept Drift: Concept drift refers to changes in the underlying data distribution over time, which can lead to a decline in model performance if not addressed. Techniques for handling concept drift include online learning, adaptive algorithms, and periodic model retraining. Monitoring model performance and setting up alerts can help detect concept drift in production systems.\n\nData Lineage: Data lineage refers to the tracking and documentation of the flow of data through various stages of the machine learning pipeline, from data collection to model deployment. Understanding data lineage is crucial for ensuring data quality, reproducibility, and compliance with regulations. Tools for managing data lineage include data catalogs and metadata management systems.\n\nData Versioning: Data versioning involves keeping track of different versions of datasets used in machine learning projects. This is important for reproducibility, collaboration, and auditing purposes. Tools such as DVC (Data Version Control) and Git LFS (Large File Storage) can help manage data versioning effectively.\n\nModel Interpretability: Model interpretability refers to the ability to understand and explain how a machine learning model makes its predictions. This is particularly important in high-stakes applications where transparency and trust are crucial, such as healthcare and finance. Techniques for improving model interpretability include feature importance analysis, SHAP values, and LIME (Local Interpretable Model-agnostic Explanations).\n\nModel Robustness: Model robustness refers to the ability of a machine learning model to maintain its performance in the presence of noise, adversarial attacks, or changes in the input data distribution. Techniques for improving model robustness include data augmentation, adversarial training, and regularization. Monitoring model performance in production can help identify and address robustness issues.\n\nEthical AI: Ethical AI involves ensuring that machine learning models are developed and deployed in a manner that aligns with ethical principles and societal values. This includes addressing issues such as bias, fairness, transparency, and accountability. Organizations should establish guidelines and frameworks for ethical AI practices to ensure responsible use of machine learning technologies.\n\nSustainability: Sustainability in machine learning refers to the consideration of environmental and social impacts associated with the development and deployment of machine learning models. This includes optimizing resource usage, reducing energy consumption, and minimizing the carbon footprint of machine learning workloads. Techniques for promoting sustainability include model compression, efficient algorithms, and leveraging renewable energy sources for data centers.\nCollaboration and Communication: Effective collaboration and communication among data scientists, machine learning engineers, domain experts, and stakeholders are crucial for the success of machine learning projects. This includes sharing knowledge, documenting processes, and ensuring that all team members have a clear understanding of project goals and requirements. Tools such as version control systems (e.g., Git), project management platforms (e.g., Jira, Trello), and communication tools (e.g., Slack, Microsoft Teams) can facilitate collaboration and communication in machine learning teams.\n\nContinuous Integration and Continuous Deployment (CI/CD): CI/CD practices involve automating the process of integrating code changes, testing, and deploying machine learning models. This helps ensure that models can be updated and deployed quickly and safely, reducing the risk of errors and downtime. Tools such as Jenkins, GitHub Actions, and GitLab CI/CD can be used to implement CI/CD pipelines for machine learning projects.\nMonitoring and Logging: Monitoring and logging are essential for tracking the performance and behavior of machine learning models in production. This includes monitoring key metrics such as accuracy, latency, and resource usage, as well as logging events and errors for troubleshooting purposes. Tools such as Prometheus, Grafana, and ELK Stack (Elasticsearch, Logstash, Kibana) can be used for monitoring and logging in machine learning systems.\nData Governance: Data governance involves establishing policies, procedures, and standards for managing data throughout its lifecycle. This includes ensuring data quality, security, privacy, and compliance with regulations. Effective data governance is crucial for building trust in machine learning models and ensuring that they are developed and deployed responsibly. Tools such as data catalogs, metadata management systems, and data quality monitoring platforms can help implement data governance practices.\nInfrastructure Management: Infrastructure management involves provisioning, configuring, and maintaining the hardware and software resources required for machine learning workloads. This includes managing compute resources (e.g., CPUs, GPUs), storage systems, and networking components. Tools such as Kubernetes, Docker, and Terraform can help automate infrastructure management and ensure scalability and reliability in machine learning systems.\nSecurity: Security is a critical consideration in machine learning, particularly when dealing with sensitive or personal data. This includes implementing measures to protect data, models, and infrastructure from unauthorized access, attacks, and breaches. Techniques for enhancing security in machine learning systems include encryption, access control, secure coding practices, and regular security audits. Tools such as Vault, AWS IAM, and Azure Security Center can help manage security in machine learning environments.\nDocumentation: Documentation is essential for ensuring that machine learning projects are understandable, reproducible, and maintainable. This includes documenting code, data sources, model architectures, training processes, and evaluation metrics. Good documentation practices help facilitate collaboration among team members and provide a reference for future work. Tools such as Jupyter Notebooks, Sphinx, and MkDocs can be used to create and manage documentation for machine learning projects.\n\nExperiment Tracking: Experiment tracking involves keeping a record of different machine learning experiments, including the configurations, hyperparameters, datasets, and results. This helps in comparing different models, understanding the impact of various changes, and ensuring reproducibility. Tools such as MLflow, Weights & Biases, and TensorBoard can be used for experiment tracking in machine learning projects.\n\nData Ethics: Data ethics involves considering the ethical implications of data collection, usage, and sharing in machine learning projects. This includes ensuring informed consent, respecting privacy, and avoiding harm to individuals or communities. Organizations should establish guidelines and frameworks for data ethics to ensure responsible handling of data in machine learning applications.\n\nRegulatory Compliance: Regulatory compliance involves adhering to laws and regulations related to data privacy, security, and usage in machine learning projects. This includes complying with regulations such as GDPR, CCPA, and HIPAA, depending on the jurisdiction and industry. Organizations should establish processes and tools to ensure compliance with relevant regulations throughout the machine learning lifecycle.\n\nModel Lifecycle Management: Model lifecycle management involves overseeing the entire lifecycle of machine learning models, from development to deployment to retirement. This includes tracking model performance, retraining, and decommissioning outdated models. Effective model lifecycle management helps ensure that models remain accurate, relevant, and compliant with organizational policies and regulations. Tools such as MLflow, DVC, and ModelDB can help manage the model lifecycle in machine learning projects.\n\nFeedback Loops: Feedback loops involve incorporating user feedback and real-world data into the machine learning process to continuously improve model performance. This can include collecting user ratings, monitoring user interactions, and analyzing model predictions in production. Feedback loops help ensure that models remain relevant and effective in dynamic environments.\n\nCultural Shift: Implementing machine learning in an organization often requires a cultural shift towards data-driven decision-making and continuous learning. This involves fostering a culture of experimentation, collaboration, and openness to change. Organizations should invest in training and development programs to build data literacy and machine learning skills among employees.\n\nAgility: Agility in machine learning involves adopting flexible and adaptive approaches to model development and deployment. This includes using iterative development processes, embracing change, and quickly responding to new data or requirements. Agile methodologies, such as Scrum or Kanban, can be applied to machine learning projects to enhance collaboration and efficiency.\n\nStandardization: Standardization involves establishing consistent processes, tools, and practices across machine learning projects to ensure efficiency, quality, and reproducibility. This includes standardizing data formats, model architectures, evaluation metrics, and deployment procedures. Standardization helps streamline collaboration among team members and reduces the risk of errors and inconsistencies.\n\nGovernance: Governance in machine learning involves establishing oversight and accountability mechanisms to ensure that machine learning practices align with organizational goals, ethical principles, and regulatory requirements. This includes defining roles and responsibilities, setting policies and standards, and conducting regular audits and reviews. Effective governance helps build trust in machine learning systems and ensures responsible use of technology.\n\nPerformance Optimization: Performance optimization involves improving the efficiency and effectiveness of machine learning models in production. This includes reducing latency, improving throughput, and minimizing resource consumption. Techniques for performance optimization include model pruning, quantization, and using efficient algorithms. Monitoring and profiling tools can help identify performance bottlenecks and guide optimization efforts.\n\nExperimentation: Experimentation is a key aspect of machine learning that involves testing new ideas, algorithms, and approaches in a controlled manner. This includes designing experiments, running trials, and analyzing results to identify the most effective solutions. A culture of experimentation encourages innovation and continuous improvement in machine learning practices.\n\nData Quality: Data quality is a critical factor in the success of machine learning projects. This includes ensuring that data is accurate, complete, consistent, and relevant for the intended task. Techniques for improving data quality include data validation, cleaning, and augmentation. Regular data quality assessments can help identify and address issues that may impact model performance.\n\nInfrastructure as Code (IaC): Infrastructure as Code involves using code to manage and provision infrastructure for machine learning workloads. This approach ensures consistency, repeatability, and scalability in infrastructure management. Tools such as Terraform, Ansible, and CloudFormation can be used to implement IaC practices in machine learning environments.\n\nCross-functional Teams: Cross-functional teams bring together diverse skills and expertise from different domains to tackle complex machine learning challenges. This includes data scientists, machine learning engineers, domain experts, and operations personnel. Cross-functional collaboration enhances problem-solving capabilities and ensures that machine learning solutions are aligned with business objectives.\n\nLifecycle Automation: Lifecycle automation involves automating various aspects of the machine learning lifecycle, from data ingestion to model deployment and monitoring. This helps streamline processes, reduce manual effort, and minimize the risk of errors. Tools such as Apache Airflow, Kubeflow, and MLflow can be used to implement lifecycle automation in machine learning projects.",
+    "crumbs": [
+      "Foundations",
+      "Machine Learning"
+    ]
+  },
+  {
+    "objectID": "mlops_concepts.html",
+    "href": "mlops_concepts.html",
+    "title": "MLOps Concepts",
+    "section": "",
+    "text": "Collaboration\nMLOps (Machine Learning Operations) is a set of practices that combines machine learning, DevOps, and data engineering to streamline the deployment, monitoring, and management of machine learning models in production. The goal of MLOps is to ensure that machine learning models are reliable, scalable, and maintainable throughout their lifecycle. Key concepts in MLOps include:\nMLOps emphasizes collaboration between data scientists, machine learning engineers, and operations teams to ensure smooth deployment and maintenance of models.",
+    "crumbs": [
+      "Foundations",
+      "MLOps Concepts"
+    ]
+  },
+  {
+    "objectID": "mlops_concepts.html#automation",
+    "href": "mlops_concepts.html#automation",
+    "title": "MLOps Concepts",
+    "section": "Automation",
+    "text": "Automation\nMLOps promotes the use of automation tools and processes to streamline model deployment, monitoring, and retraining. This includes automating data preprocessing, model training, and deployment pipelines.",
+    "crumbs": [
+      "Foundations",
+      "MLOps Concepts"
+    ]
+  },
+  {
+    "objectID": "mlops_concepts.html#versioning",
+    "href": "mlops_concepts.html#versioning",
+    "title": "MLOps Concepts",
+    "section": "Versioning",
+    "text": "Versioning\nMLOps encourages version control for both code and models to track changes and ensure reproducibility. This includes versioning datasets, model architectures, and hyperparameters.",
+    "crumbs": [
+      "Foundations",
+      "MLOps Concepts"
+    ]
+  },
+  {
+    "objectID": "mlops_concepts.html#monitoring",
+    "href": "mlops_concepts.html#monitoring",
+    "title": "MLOps Concepts",
+    "section": "Monitoring",
+    "text": "Monitoring\nMLOps involves continuous monitoring of model performance in production to detect issues such as model drift, data drift, and performance degradation. This includes setting up alerts and logging for key metrics.",
+    "crumbs": [
+      "Foundations",
+      "MLOps Concepts"
+    ]
+  },
+  {
+    "objectID": "mlops_concepts.html#scalability",
+    "href": "mlops_concepts.html#scalability",
+    "title": "MLOps Concepts",
+    "section": "Scalability",
+    "text": "Scalability\nMLOps focuses on building scalable infrastructure to handle increasing data volumes and model complexity. This includes using cloud services, containerization, and orchestration tools.",
+    "crumbs": [
+      "Foundations",
+      "MLOps Concepts"
+    ]
+  },
+  {
+    "objectID": "mlops_concepts.html#security",
+    "href": "mlops_concepts.html#security",
+    "title": "MLOps Concepts",
+    "section": "Security",
+    "text": "Security\nMLOps emphasizes the importance of securing data, models, and infrastructure to protect against unauthorized access and ensure compliance with regulations.",
+    "crumbs": [
+      "Foundations",
+      "MLOps Concepts"
+    ]
+  },
+  {
+    "objectID": "mlops_concepts.html#reproducibility",
+    "href": "mlops_concepts.html#reproducibility",
+    "title": "MLOps Concepts",
+    "section": "Reproducibility",
+    "text": "Reproducibility\nMLOps promotes practices that ensure models can be consistently reproduced, including using containerization (e.g., Docker) and environment management tools (e.g., renv, conda).",
+    "crumbs": [
+      "Foundations",
+      "MLOps Concepts"
+    ]
+  },
+  {
+    "objectID": "mlops_concepts.html#continuous-integration-and-continuous-deployment-cicd",
+    "href": "mlops_concepts.html#continuous-integration-and-continuous-deployment-cicd",
+    "title": "MLOps Concepts",
+    "section": "Continuous Integration and Continuous Deployment (CI/CD)",
+    "text": "Continuous Integration and Continuous Deployment (CI/CD)\nMLOps incorporates CI/CD practices to automate the testing and deployment of machine learning models, ensuring that updates can be rolled out quickly and safely.",
+    "crumbs": [
+      "Foundations",
+      "MLOps Concepts"
+    ]
+  },
+  {
+    "objectID": "mlops_concepts.html#data-management",
+    "href": "mlops_concepts.html#data-management",
+    "title": "MLOps Concepts",
+    "section": "Data Management",
+    "text": "Data Management\nMLOps includes practices for managing data throughout its lifecycle, including data collection, storage, preprocessing, and versioning.",
+    "crumbs": [
+      "Foundations",
+      "MLOps Concepts"
+    ]
+  },
+  {
+    "objectID": "mlops_concepts.html#model-lifecycle-management",
+    "href": "mlops_concepts.html#model-lifecycle-management",
+    "title": "MLOps Concepts",
+    "section": "Model Lifecycle Management",
+    "text": "Model Lifecycle Management\nMLOps involves managing the entire lifecycle of machine learning models, from development to deployment to retirement. This includes tracking model performance, retraining, and decommissioning outdated models.",
+    "crumbs": [
+      "Foundations",
+      "MLOps Concepts"
+    ]
+  },
+  {
+    "objectID": "mlops_concepts.html#feedback-loops",
+    "href": "mlops_concepts.html#feedback-loops",
+    "title": "MLOps Concepts",
+    "section": "Feedback Loops",
+    "text": "Feedback Loops\nMLOps encourages the use of feedback loops to continuously improve model performance based on real-world data and user interactions.",
+    "crumbs": [
+      "Foundations",
+      "MLOps Concepts"
+    ]
+  },
+  {
+    "objectID": "mlops_concepts.html#documentation",
+    "href": "mlops_concepts.html#documentation",
+    "title": "MLOps Concepts",
+    "section": "Documentation",
+    "text": "Documentation\nMLOps emphasizes the importance of documenting processes, decisions, and changes throughout the model lifecycle to ensure transparency and facilitate collaboration.",
+    "crumbs": [
+      "Foundations",
+      "MLOps Concepts"
+    ]
+  },
+  {
+    "objectID": "mlops_concepts.html#testing",
+    "href": "mlops_concepts.html#testing",
+    "title": "MLOps Concepts",
+    "section": "Testing",
+    "text": "Testing\nMLOps promotes rigorous testing of models and pipelines to ensure reliability and robustness. This includes unit tests, integration tests, and performance tests.",
+    "crumbs": [
+      "Foundations",
+      "MLOps Concepts"
+    ]
+  },
+  {
+    "objectID": "mlops_concepts.html#ethics-and-fairness",
+    "href": "mlops_concepts.html#ethics-and-fairness",
+    "title": "MLOps Concepts",
+    "section": "Ethics and Fairness",
+    "text": "Ethics and Fairness\nMLOps encourages consideration of ethical implications and fairness in model development and deployment, including bias detection and mitigation.",
+    "crumbs": [
+      "Foundations",
+      "MLOps Concepts"
+    ]
+  },
+  {
+    "objectID": "mlops_concepts.html#cost-management",
+    "href": "mlops_concepts.html#cost-management",
+    "title": "MLOps Concepts",
+    "section": "Cost Management",
+    "text": "Cost Management\nMLOps includes practices for managing the costs associated with deploying and maintaining machine learning models, including optimizing resource usage and leveraging cost-effective infrastructure.",
+    "crumbs": [
+      "Foundations",
+      "MLOps Concepts"
+    ]
+  },
+  {
+    "objectID": "mlops_concepts.html#tooling",
+    "href": "mlops_concepts.html#tooling",
+    "title": "MLOps Concepts",
+    "section": "Tooling",
+    "text": "Tooling\nMLOps involves the use of various tools and platforms to support the MLOps workflow, including version control systems (e.g., Git), CI/CD platforms (e.g., Jenkins, GitHub Actions), monitoring tools (e.g., Prometheus, Grafana), and model management platforms (e.g., MLflow, DVC).",
+    "crumbs": [
+      "Foundations",
+      "MLOps Concepts"
+    ]
+  },
+  {
+    "objectID": "mlops_concepts.html#cultural-shift",
+    "href": "mlops_concepts.html#cultural-shift",
+    "title": "MLOps Concepts",
+    "section": "Cultural Shift",
+    "text": "Cultural Shift\nMLOps represents a cultural shift in how organizations approach machine learning, emphasizing collaboration, agility, and continuous improvement.",
+    "crumbs": [
+      "Foundations",
+      "MLOps Concepts"
+    ]
+  },
+  {
+    "objectID": "mlops_concepts.html#agility",
+    "href": "mlops_concepts.html#agility",
+    "title": "MLOps Concepts",
+    "section": "Agility",
+    "text": "Agility\nMLOps promotes an agile approach to model development and deployment, allowing teams to quickly adapt to changing requirements and data.",
+    "crumbs": [
+      "Foundations",
+      "MLOps Concepts"
+    ]
+  },
+  {
+    "objectID": "mlops_concepts.html#standardization",
+    "href": "mlops_concepts.html#standardization",
+    "title": "MLOps Concepts",
+    "section": "Standardization",
+    "text": "Standardization\nMLOps encourages the standardization of processes and practices across teams to ensure consistency and efficiency in model development and deployment.",
+    "crumbs": [
+      "Foundations",
+      "MLOps Concepts"
+    ]
+  },
+  {
+    "objectID": "mlops_concepts.html#governance",
+    "href": "mlops_concepts.html#governance",
+    "title": "MLOps Concepts",
+    "section": "Governance",
+    "text": "Governance\nMLOps includes practices for governing the use of machine learning models, including compliance with regulations, ethical considerations, and organizational policies.",
+    "crumbs": [
+      "Foundations",
+      "MLOps Concepts"
+    ]
+  },
+  {
+    "objectID": "mlops_concepts.html#performance-optimization",
+    "href": "mlops_concepts.html#performance-optimization",
+    "title": "MLOps Concepts",
+    "section": "Performance Optimization",
+    "text": "Performance Optimization\nMLOps focuses on optimizing the performance of machine learning models in production, including reducing latency, improving throughput, and minimizing resource consumption.",
+    "crumbs": [
+      "Foundations",
+      "MLOps Concepts"
+    ]
+  },
+  {
+    "objectID": "mlops_concepts.html#experimentation",
+    "href": "mlops_concepts.html#experimentation",
+    "title": "MLOps Concepts",
+    "section": "Experimentation",
+    "text": "Experimentation\nMLOps encourages a culture of experimentation, allowing data scientists and engineers to test new ideas and approaches in a controlled manner.",
+    "crumbs": [
+      "Foundations",
+      "MLOps Concepts"
+    ]
+  },
+  {
+    "objectID": "mlops_concepts.html#data-quality",
+    "href": "mlops_concepts.html#data-quality",
+    "title": "MLOps Concepts",
+    "section": "Data Quality",
+    "text": "Data Quality\nMLOps emphasizes the importance of data quality in model development and deployment, including data validation, cleaning, and augmentation.",
+    "crumbs": [
+      "Foundations",
+      "MLOps Concepts"
+    ]
+  },
+  {
+    "objectID": "mlops_concepts.html#infrastructure-as-code-iac",
+    "href": "mlops_concepts.html#infrastructure-as-code-iac",
+    "title": "MLOps Concepts",
+    "section": "Infrastructure as Code (IaC)",
+    "text": "Infrastructure as Code (IaC)\nMLOps promotes the use of IaC practices to manage and provision infrastructure for machine learning workloads, ensuring consistency and repeatability.",
+    "crumbs": [
+      "Foundations",
+      "MLOps Concepts"
+    ]
+  },
+  {
+    "objectID": "mlops_concepts.html#cross-functional-teams",
+    "href": "mlops_concepts.html#cross-functional-teams",
+    "title": "MLOps Concepts",
+    "section": "Cross-functional Teams",
+    "text": "Cross-functional Teams\nMLOps encourages the formation of cross-functional teams that bring together diverse skills and expertise to tackle complex machine learning challenges.",
+    "crumbs": [
+      "Foundations",
+      "MLOps Concepts"
+    ]
+  },
+  {
+    "objectID": "mlops_concepts.html#lifecycle-automation",
+    "href": "mlops_concepts.html#lifecycle-automation",
+    "title": "MLOps Concepts",
+    "section": "Lifecycle Automation",
+    "text": "Lifecycle Automation\nMLOps aims to automate as many aspects of the machine learning lifecycle as possible, from data ingestion to model deployment and monitoring.",
+    "crumbs": [
+      "Foundations",
+      "MLOps Concepts"
+    ]
+  },
+  {
+    "objectID": "mlops_concepts.html#continuous-learning",
+    "href": "mlops_concepts.html#continuous-learning",
+    "title": "MLOps Concepts",
+    "section": "Continuous Learning",
+    "text": "Continuous Learning\nMLOps promotes a culture of continuous learning and improvement, encouraging teams to stay up-to-date with the latest advancements in machine learning and operations.",
+    "crumbs": [
+      "Foundations",
+      "MLOps Concepts"
+    ]
+  },
+  {
+    "objectID": "business_understanding.html",
+    "href": "business_understanding.html",
+    "title": "1  Business Understanding",
+    "section": "",
+    "text": "1.1 The Broader Perspective\nSuccessful MLOps projects rarely begin with code or data—they begin with clarity.\nA clear understanding of the business problem is the cornerstone upon which all other MLOps activities rest. This initial phase, known as Business Understanding, ensures that the machine learning solution being developed serves a real business need, aligns with organizational goals, and delivers measurable impact.\nIn this chapter, we will explore the key components of Business Understanding in the context of MLOps: defining objectives, identifying stakeholders, and establishing success criteria. We will also discuss how to connect machine learning initiatives with business goals, ensuring that models are not only technically sound but also operationally relevant and valuable to the organization.\nBy mastering the art of Business Understanding, data scientists and machine learning engineers can ensure that their efforts are focused on solving the right problems and driving meaningful outcomes—both technically and strategically.\nBusiness Understanding extends beyond technical formulation. It requires grasping the broader ecosystem in which machine learning operates—industry dynamics, customer behavior, competitive pressures, and regulatory requirements.\nFor example, in a telecommunications company, predicting customer churn is not just about optimizing accuracy or recall. It’s about understanding the economic cost of losing a customer, the marketing budget available for retention, and the operational capacity to act on the model’s insights. Similarly, in healthcare or social services, business understanding may require navigating data privacy laws (such as HIPAA or GDPR) or ensuring patient well-being through interpretable models.\nBy integrating this business-centric mindset into the MLOps pipeline, teams can design systems that are not only innovative but also compliant, sustainable, and closely aligned with real-world operations.",
+    "crumbs": [
+      "Modeling",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Business Understanding</span>"
+    ]
+  },
+  {
+    "objectID": "business_understanding.html#importance-of-business-understanding-in-mlops",
+    "href": "business_understanding.html#importance-of-business-understanding-in-mlops",
+    "title": "1  Business Understanding",
+    "section": "1.2 Importance of Business Understanding in MLOps",
+    "text": "1.2 Importance of Business Understanding in MLOps\nAligning machine learning projects with business objectives ensures that the effort invested in data, models, and infrastructure ultimately produces tangible results. Business Understanding clarifies why a model should exist before we decide how to build or deploy it.\nThis alignment is crucial for several reasons:\n\nResource Optimization – Clearly defining the business problem directs data and engineering resources toward the highest-impact opportunities.\n\nStakeholder Engagement – When the business context is understood, communication between technical and non-technical stakeholders becomes smoother and more meaningful.\n\nValue Delivery – Projects that address real business challenges are more likely to gain adoption and generate measurable value.\n\nRisk Mitigation – Anticipating business and operational constraints early prevents costly rework or failed deployments.\n\nContinuous Improvement – A well-defined business problem enables post-deployment evaluation and iteration using both ML and business metrics.\n\nIn MLOps, where automation and scalability are key, business understanding acts as the north star—guiding every pipeline, deployment, and monitoring decision back to business value.",
+    "crumbs": [
+      "Modeling",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Business Understanding</span>"
+    ]
+  },
+  {
+    "objectID": "business_understanding.html#key-components-of-business-understanding",
+    "href": "business_understanding.html#key-components-of-business-understanding",
+    "title": "1  Business Understanding",
+    "section": "1.3 Key Components of Business Understanding",
+    "text": "1.3 Key Components of Business Understanding\nThe Business Understanding phase typically includes the following components, each forming a logical step toward actionable alignment between data science and business strategy.\n\n1.3.1 1. Problem Definition\nClearly articulate the business problem to be solved. This requires identifying the context, the affected processes, and the intended impact.\nExample: “High churn rate among postpaid telecom customers is reducing monthly recurring revenue.”\n\n\n1.3.2 2. Objectives and Goals\nTranslate the business problem into SMART objectives—specific, measurable, achievable, relevant, and time-bound.\nExample: “Reduce customer churn by 10% within the next six months by identifying high-risk customers through predictive modeling.”\n\n\n1.3.3 3. Stakeholder Identification\nList all relevant stakeholders, including business sponsors, data owners, end-users, and technical teams. Each group has different success expectations and operational roles.\nExample: Marketing team uses predictions to design retention campaigns; MLOps engineers ensure real-time model availability.\n\n\n1.3.4 4. Success Criteria\nDefine the metrics that determine whether the project is successful, both technically and in business terms.\n\n\n\n\n\n\n\n\nLevel\nExample Metric\nDescription\n\n\n\n\nBusiness\nCustomer retention ↑\nThe ultimate KPI that reflects business impact\n\n\nOperational\nCampaign response rate ↑\nHow well the predictions drive desired actions\n\n\nTechnical\nROC AUC ≥ 0.85\nEnsures predictive performance is sufficient for deployment\n\n\n\n\n\n1.3.5 5. Data Requirements\nIdentify what data is needed and whether it is available, reliable, and relevant.\nExample: Transaction logs, customer demographics, and service usage over the past 12 months.\n\n\n1.3.6 6. Constraints and Risks\nDocument limitations such as budget, data privacy, model interpretability, or system latency requirements.\nExample: Real-time scoring required within 100ms latency; GDPR-compliant anonymization.\n\n\n1.3.7 7. Project Scope\nClearly define what is in and out of scope.\nExample: The model predicts churn but does not recommend personalized offers—that responsibility remains with the marketing strategy team.",
+    "crumbs": [
+      "Modeling",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Business Understanding</span>"
+    ]
+  },
+  {
+    "objectID": "business_understanding.html#example-from-business-understanding-to-mlops-implementation",
+    "href": "business_understanding.html#example-from-business-understanding-to-mlops-implementation",
+    "title": "1  Business Understanding",
+    "section": "1.4 Example: From Business Understanding to MLOps Implementation",
+    "text": "1.4 Example: From Business Understanding to MLOps Implementation\nLet’s revisit the Telco Churn Prediction case:\n\n\n\n\n\n\n\nAspect\nDescription\n\n\n\n\nBusiness Goal\nReduce churn by 10% in 6 months\n\n\nAnalytical Goal\nBuild a classification model to predict high-risk customers\n\n\nBusiness KPI\nRetention rate\n\n\nML Metric\nROC AUC ≥ 0.85, Precision ≥ 0.75\n\n\nDeployment Plan\nMonthly retraining and REST API endpoint (via vetiver)\n\n\nStakeholders\nMarketing manager, data scientist, MLOps engineer\n\n\nRisks\nModel drift, data imbalance, campaign fatigue\n\n\n\nIn the MLOps lifecycle, this business understanding directly shapes subsequent steps: - Data Understanding & Preparation: What data to collect and how to engineer features that reflect churn drivers. - Model Development: Selecting interpretable models to align with marketing’s need for explainability. - Deployment & Monitoring: Ensuring operational KPIs (e.g., API uptime, latency, model drift) align with business needs.",
+    "crumbs": [
+      "Modeling",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Business Understanding</span>"
+    ]
+  },
+  {
+    "objectID": "business_understanding.html#linking-business-understanding-to-the-mlops-lifecycle",
+    "href": "business_understanding.html#linking-business-understanding-to-the-mlops-lifecycle",
+    "title": "1  Business Understanding",
+    "section": "1.5 Linking Business Understanding to the MLOps Lifecycle",
+    "text": "1.5 Linking Business Understanding to the MLOps Lifecycle\nBusiness understanding is not a one-time activity; it continues to influence the project even after deployment.\nWhen performance drifts or business priorities shift, revisiting this phase ensures that retraining and updates remain aligned with organizational goals.\nIn practice, this means maintaining a “Business Context Document” alongside your model artifacts. When deploying with R and vetiver, this document can live in the model’s metadata or as part of your version control system, providing visibility to both data scientists and business stakeholders.",
+    "crumbs": [
+      "Modeling",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Business Understanding</span>"
+    ]
+  },
+  {
+    "objectID": "business_understanding.html#practical-example-documenting-business-understanding",
+    "href": "business_understanding.html#practical-example-documenting-business-understanding",
+    "title": "1  Business Understanding",
+    "section": "1.6 Practical Example: Documenting Business Understanding",
+    "text": "1.6 Practical Example: Documenting Business Understanding\nThis structured documentation can then be stored as part of the project repository or integrated into an MLOps workflow for version control and traceability. By treating Business Understanding as structured data, it becomes a first-class artifact in the MLOps process—traceable, versioned, and continuously improvable alongside your code and model. This practice ensures that the foundational business context remains visible and actionable throughout the MLOps lifecycle.\n\n1.6.1 From Business Understanding to Business Requirements\nOnce the problem is well-understood, formalizing it into a Business Requirement Document (BRD) ensures all stakeholders agree on project scope, success criteria, and ownership. In MLOps, this document can be versioned and integrated into pipelines, serving both human and machine audiences. A YAML or CSV format works well, as it allows the same information to be referenced by automation scripts during model validation, deployment, and monitoring.\nOne optional part of business understanding is the BRD, which outlines the key aspects of the project. BRD is a formal document that captures the business needs and requirements for the project, while Business Understanding focuses on the broader context and objectives. Here are example of BRD for Telco Customer Churn Prediction project.\n\n\n\n\n\n\n\nAspect\nDescription\n\n\n\n\nProject Name\nTelco Customer Churn Prediction\n\n\nBusiness Goal\nReduce churn by 10% in 6 months\n\n\nProject Scope\nPredict churn for postpaid customers; exclude prepaid segment\n\n\nSuccess Criteria\nROC AUC ≥ 0.85, retention campaign ROI ≥ 1.2x\n\n\nStakeholders\nMarketing Manager, Data Scientist, MLOps Engineer\n\n\nFunctional Requirements\n1. Model provides probability of churn (0–1).2. API available for real-time scoring.3. Retraining scheduled quarterly.\n\n\nNon-Functional Requirements\nLatency &lt; 1000 ms, API uptime ≥ 99%, compliant with GDPR\n\n\nData Sources\nCustomer master table, usage logs, billing history\n\n\nRisks & Mitigations\nModel drift → add monitoring; Data delay → daily ETL validation\n\n\nDeliverables\nTrained model object (vetiver_model), REST API endpoint, monitoring dashboard\n\n\nOwnership\nBusiness: Marketing Department; Technical: AI/ML Team\n\n\nReview Schedule\nEvery quarter or upon major drift detection\n\n\n\nWith this BRD in place, the project team can ensure alignment with business objectives and facilitate communication among stakeholders throughout the project lifecycle. After this, the team can focus on the technical implementation details while keeping the business context in mind.",
+    "crumbs": [
+      "Modeling",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Business Understanding</span>"
+    ]
+  },
+  {
+    "objectID": "business_understanding.html#transition-to-the-next-chapter",
+    "href": "business_understanding.html#transition-to-the-next-chapter",
+    "title": "1  Business Understanding",
+    "section": "1.7 Transition to the Next Chapter",
+    "text": "1.7 Transition to the Next Chapter\nOnce the business objectives are clear, the next step in the MLOps lifecycle is Data Understanding—exploring the data landscape that will enable the analytical goals defined here.\nThe insights gathered from Business Understanding will serve as a roadmap: they determine what data is relevant, what features matter, and how success will ultimately be measured in both model metrics and business impact.",
+    "crumbs": [
+      "Modeling",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Business Understanding</span>"
+    ]
+  },
+  {
+    "objectID": "data_understanding.html",
+    "href": "data_understanding.html",
+    "title": "2  Data Understanding",
+    "section": "",
+    "text": "2.1 Tujuan Eksplorasi Data\nDi dunia MLOps, data adalah bahan bakar yang menggerakkan seluruh mesin. Namun, data mentah seringkali seperti bahan mentah yang belum diolah, penuh dengan ketidaksempurnaan, anomali, dan misteri yang harus dipecahkan. Sebelum kita bisa membangun model yang andal dan akurat, kita harus terlebih dahulu menjadi detektif data, menggali, membersihkan, dan memahami setiap nuansa yang terkandung di dalamnya. Tahap ini, yang dikenal sebagai Eksplorasi dan Pemahaman Data (Data Exploration & Understanding), adalah langkah fundamental yang sering diabaikan. Ini bukan sekadar memvisualisasikan data, melainkan sebuah proses investigasi mendalam untuk mengungkap pola tersembunyi, hubungan antar variabel, dan potensi masalah kualitas data yang, jika tidak ditangani, dapat menggagalkan seluruh proyek MLOps di kemudian hari.\nBab ini akan membawa Anda melalui metodologi dan alat-alat esensial dalam ekosistem R untuk melakukan eksplorasi data secara efektif. Kita akan belajar cara menggunakan visualisasi yang tepat untuk menemukan tren dan anomali, serta statistik deskriptif untuk merangkum karakteristik kunci dari dataset kita. Kita juga akan membahas cara menangani data yang hilang, outlier, dan format data yang tidak konsisten, yang semuanya sangat penting untuk memastikan data yang kita gunakan dalam model adalah representasi yang akurat dari dunia nyata. Dengan menguasai teknik-teknis ini, Anda tidak hanya akan mempersiapkan data Anda untuk pemodelan, tetapi juga akan mendapatkan wawasan yang berharga yang akan memandu keputusan Anda di setiap tahap proyek MLOps.",
+    "crumbs": [
+      "Modeling",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Data Understanding</span>"
+    ]
+  },
+  {
+    "objectID": "data_understanding.html#tujuan-eksplorasi-data",
+    "href": "data_understanding.html#tujuan-eksplorasi-data",
+    "title": "2  Data Understanding",
+    "section": "",
+    "text": "Memahami struktur dan karakteristik dataset\nMengidentifikasi masalah kualitas data (missing values, outliers, dll)\nMenyusun rencana pembersihan dan transformasi data\nMendapatkan wawasan awal tentang data untuk mendukung pemodelan",
+    "crumbs": [
+      "Modeling",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Data Understanding</span>"
+    ]
+  },
+  {
+    "objectID": "data_understanding.html#dataset-northwind",
+    "href": "data_understanding.html#dataset-northwind",
+    "title": "2  Data Understanding",
+    "section": "2.2 Dataset Northwind",
+    "text": "2.2 Dataset Northwind\nNorthwind adalah database sampel yang awalnya dibuat oleh Microsoft untuk demonstrasi dan pelatihan. Database ini berisi informasi tentang perusahaan perdagangan fiktif yang menjual produk makanan dan minuman di seluruh dunia. Dataset ini mencakup berbagai tabel yang merepresentasikan entitas bisnis seperti pelanggan, pesanan, produk, kategori produk, pemasok, dan karyawan. Dataset ini sering digunakan untuk tujuan pembelajaran dan pengembangan aplikasi database karena strukturnya yang komprehensif dan realistis. Oleh karena itu, Northwind menjadi pilihan populer untuk latihan SQL, analisis data, dan pengembangan aplikasi bisnis.\nPada buku ini, kita akan menggunakan data northwind yang telah dibuat menjadi sebuah sebuah package R bernama northwind. Package ini menyediakan akses mudah ke berbagai tabel dalam database Northwind, memungkinkan pengguna untuk melakukan eksplorasi data dan analisis tanpa perlu mengatur database secara manual. Dengan menggunakan northwind, kita dapat dengan cepat memulai eksplorasi data dan memahami struktur serta hubungan antar tabel dalam dataset Northwind. Untuk saat ini, package northwind hanya tersedia di GitHub sebagai versi development.\nKita dapat menginstall package northwind dari GitHub dengan perintah berikut:\n\ninstall.packages(\"modeldata\")\n\nDengan dataset ini, kita dapat melakukan berbagai analisis data hingga modeling, serta memahami bagaimana data bisnis dapat diorganisir dan digunakan untuk pengambilan keputusan. Sepanjang pembahasan buku ini, kita akan menggunakan dataset modeldata::wa_churn untuk berbagai contoh tahapan dan latihan, sehingga pembaca dapat memperoleh pemahaman praktis tentang konsep-konsep yang dibahas.\nDataset northwind adalah data tentang sebuah perusahaan distributor makanan dan minuman fiktif. Isinya mencakup berbagai tabel yang saling terhubung, yang dirancang untuk mensimulasikan data bisnis sehari-hari. Beberapa tabel utamanya antara lain:\n\nCustomers: Berisi informasi tentang pelanggan.\n\nEmployees: Menyimpan data karyawan.\n\nOrders: Mencatat pesanan yang dibuat oleh pelanggan.\n\nOrder Details: Berisi detail produk dari setiap pesanan.\n\nProducts: Berisi informasi tentang produk yang dijual.\n\nCategories: Mengelompokkan produk berdasarkan kategori (misalnya, minuman, bumbu).\n\nSuppliers: Mencatat data pemasok produk.\n\nUntuk mengetahui daftar lengkap nama dataframe (table) data northwind dalam package ini kita bisa gunakan function northwind_list().\n\nlibrary(dplyr)\nlibrary(northwind)\n\nnorthwind_list()\n\n## # A tibble: 12 × 2\n##    table                 description                                    \n##    &lt;chr&gt;                 &lt;chr&gt;                                          \n##  1 customers             Customer information                           \n##  2 orders                Sales order transactions                       \n##  3 order_details         Details of each item in an order               \n##  4 products              List of available products                     \n##  5 categories            Product categories                             \n##  6 suppliers             Product supplier information                   \n##  7 employees             Employee details and reporting lines           \n##  8 shippers              Shipping service providers                     \n##  9 territories           Sales territories assigned to employees        \n## 10 region                Geographical regions                           \n## 11 employees_territories Mapping of employees to their sales territories\n## 12 us_states             Reference table for U.S. states",
+    "crumbs": [
+      "Modeling",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Data Understanding</span>"
+    ]
+  },
+  {
+    "objectID": "data_understanding.html#eksplorasi-dataset",
+    "href": "data_understanding.html#eksplorasi-dataset",
+    "title": "2  Data Understanding",
+    "section": "2.3 Eksplorasi dataset",
+    "text": "2.3 Eksplorasi dataset\n\nBuka dataset, lihat struktur data\n\nPertama, kita eksplorasi data customers terlebih dahulu.\n\ncustomers\n\n## # A tibble: 91 × 11\n##    customer_id company_name      contact_name contact_title address city  region\n##    &lt;chr&gt;       &lt;chr&gt;             &lt;chr&gt;        &lt;chr&gt;         &lt;chr&gt;   &lt;chr&gt; &lt;chr&gt; \n##  1 ALFKI       Alfreds Futterki… Maria Anders Sales Repres… Obere … Berl… &lt;NA&gt;  \n##  2 ANATR       Ana Trujillo Emp… Ana Trujillo Owner         Avda. … Méxi… &lt;NA&gt;  \n##  3 ANTON       Antonio Moreno T… Antonio Mor… Owner         Matade… Méxi… &lt;NA&gt;  \n##  4 AROUT       Around the Horn   Thomas Hardy Sales Repres… 120 Ha… Lond… &lt;NA&gt;  \n##  5 BERGS       Berglunds snabbk… Christina B… Order Admini… Berguv… Luleå &lt;NA&gt;  \n##  6 BLAUS       Blauer See Delik… Hanna Moos   Sales Repres… Forste… Mann… &lt;NA&gt;  \n##  7 BLONP       Blondesddsl père… Frédérique … Marketing Ma… 24, pl… Stra… &lt;NA&gt;  \n##  8 BOLID       Bólido Comidas p… Martín Somm… Owner         C/ Ara… Madr… &lt;NA&gt;  \n##  9 BONAP       Bon app'          Laurence Le… Owner         12, ru… Mars… &lt;NA&gt;  \n## 10 BOTTM       Bottom-Dollar Ma… Elizabeth L… Accounting M… 23 Tsa… Tsaw… BC    \n## # ℹ 81 more rows\n## # ℹ 4 more variables: postal_code &lt;chr&gt;, country &lt;chr&gt;, phone &lt;chr&gt;, fax &lt;chr&gt;\n\n\nKita cek struktur dari data ini. Dari hasil di bawah ini kita bisa lihat bahwa tabel customers memiliki 91 observasi/baris data dan 11 variabel/kolom. Artinya kita mempunyai 91 data pelanggan yang bertransaksi. Setiap pelanggan memiliki customer_id yang unik alias tidak ada yang sama. Variabel customer_id ditandai dengan chr yang artinya variabel ini adalah variabel bertipe character. Variabel lain adalah company_name, contact_name, contact_titmle, address, city, region, postal_code, country, phone, dan fax. Semua variabel di data customers ini adalah variabel character.\n\nglimpse(customers)\n\n## Rows: 91\n## Columns: 11\n## $ customer_id   &lt;chr&gt; \"ALFKI\", \"ANATR\", \"ANTON\", \"AROUT\", \"BERGS\", \"BLAUS\", \"B…\n## $ company_name  &lt;chr&gt; \"Alfreds Futterkiste\", \"Ana Trujillo Emparedados y helad…\n## $ contact_name  &lt;chr&gt; \"Maria Anders\", \"Ana Trujillo\", \"Antonio Moreno\", \"Thoma…\n## $ contact_title &lt;chr&gt; \"Sales Representative\", \"Owner\", \"Owner\", \"Sales Represe…\n## $ address       &lt;chr&gt; \"Obere Str. 57\", \"Avda. de la Constitución 2222\", \"Matad…\n## $ city          &lt;chr&gt; \"Berlin\", \"México D.F.\", \"México D.F.\", \"London\", \"Luleå…\n## $ region        &lt;chr&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, \"BC\", NA, NA, NA, NA…\n## $ postal_code   &lt;chr&gt; \"12209\", \"05021\", \"05023\", \"WA1 1DP\", \"S-958 22\", \"68306…\n## $ country       &lt;chr&gt; \"Germany\", \"Mexico\", \"Mexico\", \"UK\", \"Sweden\", \"Germany\"…\n## $ phone         &lt;chr&gt; \"030-0074321\", \"(5) 555-4729\", \"(5) 555-3932\", \"(171) 55…\n## $ fax           &lt;chr&gt; \"030-0076545\", \"(5) 555-3745\", NA, \"(171) 555-6750\", \"09…\n\n\nKita juga bisa gunakan package skimr untuk eksplorasi data yang lebih lengkap. Package skimr memberikan ringkasan statistik deskriptif yang komprehensif dan mudah dibaca untuk setiap kolom dalam dataset, termasuk tipe data, jumlah nilai unik, jumlah missing values, serta statistik deskriptif seperti mean, median, dan quantiles untuk variabel numerik.\n\nlibrary(skimr)\n\nskim(customers)\n\n\nData summary\n\n\nName\ncustomers\n\n\nNumber of rows\n91\n\n\nNumber of columns\n11\n\n\n_______________________\n\n\n\nColumn type frequency:\n\n\n\ncharacter\n11\n\n\n________________________\n\n\n\nGroup variables\nNone\n\n\n\nVariable type: character\n\n\n\n\n\n\n\n\n\n\n\n\n\nskim_variable\nn_missing\ncomplete_rate\nmin\nmax\nempty\nn_unique\nwhitespace\n\n\n\n\ncustomer_id\n0\n1.00\n5\n5\n0\n91\n0\n\n\ncompany_name\n0\n1.00\n8\n36\n0\n91\n0\n\n\ncontact_name\n0\n1.00\n8\n23\n0\n91\n0\n\n\ncontact_title\n0\n1.00\n5\n30\n0\n12\n0\n\n\naddress\n0\n1.00\n11\n46\n0\n91\n0\n\n\ncity\n0\n1.00\n4\n15\n0\n69\n0\n\n\nregion\n60\n0.34\n2\n13\n0\n18\n0\n\n\npostal_code\n1\n0.99\n4\n9\n0\n86\n0\n\n\ncountry\n0\n1.00\n2\n11\n0\n21\n0\n\n\nphone\n0\n1.00\n8\n17\n0\n91\n0\n\n\nfax\n22\n0.76\n9\n17\n0\n69\n0\n\n\n\n\n\nDari hasil di atas, kita bisa lihat bahwa ada beberapa kolo yang memiliki missing value, yaitu variabel region, postal_code, dan fax. Kita lihat nanti apakah variabel-variabel ini diperlukan atau tidak dalam analisis kita. Jika tidak perlu, kita bisa hapus kolom tersebut. Jika perlu, kita bisa tangani missing value-nya dengan beberapa cara, misalnya dengan mengisi nilai median, modus, atau menggunakan metode imputasi lainnya.\nKita juga bisa visualisasikan data customers ini untuk melihat distribusi data. Karena semua variabel di data customers ini adalah variabel character, maka kita akan visualisasikan distribusi dari variabel country yang merupakan negara pelanggan. Kita gunakan package ggplot2 untuk visualisasi data.\n\nlibrary(ggplot2)\nlibrary(dplyr)\nlibrary(scales)\nlibrary(forcats)\n\ncustomers %&gt;%\n  count(country, sort = TRUE) %&gt;%\n  mutate(country = fct_reorder(country, n)) %&gt;%\n  ggplot(aes(x = n, y = country)) + geom_col(fill = \"steelblue\") +\n  labs(title = \"Customer Distribution by Country\", x = \"Number of Customers\",\n    y = \"Country\") + theme_minimal()\n\n\n\n\n\n\n\n\n\nCek tipe data tiap kolom\nCek missing values\nCek outliers\nStatistik deskriptif\nVisualisasi data (distribusi, korelasi, dll)",
+    "crumbs": [
+      "Modeling",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Data Understanding</span>"
+    ]
+  },
+  {
+    "objectID": "data_understanding.html#data-dictionary-visualisasi-awal",
+    "href": "data_understanding.html#data-dictionary-visualisasi-awal",
+    "title": "2  Data Understanding",
+    "section": "2.4 Data dictionary & visualisasi awal",
+    "text": "2.4 Data dictionary & visualisasi awal\n\nJelaskan arti tiap kolom\nVisualisasi distribusi tiap kolom",
+    "crumbs": [
+      "Modeling",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Data Understanding</span>"
+    ]
+  },
+  {
+    "objectID": "data_understanding.html#identifikasi-masalah-data-missing-values-outliers",
+    "href": "data_understanding.html#identifikasi-masalah-data-missing-values-outliers",
+    "title": "2  Data Understanding",
+    "section": "2.5 Identifikasi masalah data (missing values, outliers)",
+    "text": "2.5 Identifikasi masalah data (missing values, outliers)\n\nIdentifikasi missing values\nIdentifikasi outliers\nRencana penanganan masalah data",
+    "crumbs": [
+      "Modeling",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Data Understanding</span>"
+    ]
+  },
+  {
+    "objectID": "data_understanding.html#rencana-pembersihan-data",
+    "href": "data_understanding.html#rencana-pembersihan-data",
+    "title": "2  Data Understanding",
+    "section": "2.6 Rencana pembersihan data",
+    "text": "2.6 Rencana pembersihan data\n\nLangkah-langkah pembersihan data\nTransformasi data jika perlu",
+    "crumbs": [
+      "Modeling",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Data Understanding</span>"
+    ]
+  },
+  {
+    "objectID": "data_understanding.html#kesimpulan-eksplorasi-data",
+    "href": "data_understanding.html#kesimpulan-eksplorasi-data",
+    "title": "2  Data Understanding",
+    "section": "2.7 Kesimpulan eksplorasi data",
+    "text": "2.7 Kesimpulan eksplorasi data\n\nRingkasan temuan utama\nLangkah selanjutnya dalam pembersihan dan persiapan data",
+    "crumbs": [
+      "Modeling",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Data Understanding</span>"
+    ]
+  },
+  {
+    "objectID": "data_preparation.html",
+    "href": "data_preparation.html",
+    "title": "3  Data Preparation",
+    "section": "",
+    "text": "3.1 Data Cleaning\nTahap data preparation adalah proses penting dalam siklus MLOps. Kualitas data yang masuk ke model akan sangat menentukan kualitas prediksi. Pada bab ini, kita akan mempersiapkan dataset Northwind menjadi bentuk yang bersih, konsisten, dan siap digunakan untuk analisis lanjutan seperti customer segmentation maupun predictive modeling.\nProses yang akan dilakukan meliputi:\nlibrary(northwind)\nlibrary(skimr)\n\ndata(\"customers\")\nskim(customers)\n\n\nData summary\n\n\nName\ncustomers\n\n\nNumber of rows\n91\n\n\nNumber of columns\n11\n\n\n_______________________\n\n\n\nColumn type frequency:\n\n\n\ncharacter\n11\n\n\n________________________\n\n\n\nGroup variables\nNone\n\n\n\nVariable type: character\n\n\n\n\n\n\n\n\n\n\n\n\n\nskim_variable\nn_missing\ncomplete_rate\nmin\nmax\nempty\nn_unique\nwhitespace\n\n\n\n\ncustomer_id\n0\n1.00\n5\n5\n0\n91\n0\n\n\ncompany_name\n0\n1.00\n8\n36\n0\n91\n0\n\n\ncontact_name\n0\n1.00\n8\n23\n0\n91\n0\n\n\ncontact_title\n0\n1.00\n5\n30\n0\n12\n0\n\n\naddress\n0\n1.00\n11\n46\n0\n91\n0\n\n\ncity\n0\n1.00\n4\n15\n0\n69\n0\n\n\nregion\n60\n0.34\n2\n13\n0\n18\n0\n\n\npostal_code\n1\n0.99\n4\n9\n0\n86\n0\n\n\ncountry\n0\n1.00\n2\n11\n0\n21\n0\n\n\nphone\n0\n1.00\n8\n17\n0\n91\n0\n\n\nfax\n22\n0.76\n9\n17\n0\n69\n0",
+    "crumbs": [
+      "Modeling",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Data Preparation</span>"
+    ]
+  },
+  {
+    "objectID": "data_preparation.html#data-cleaning",
+    "href": "data_preparation.html#data-cleaning",
+    "title": "3  Data Preparation",
+    "section": "",
+    "text": "Handle missing values (imputation, removal)\n\n\n\nRemove duplicates\nCorrect data types\nHandle outliers\nStandardize/normalize data if needed\nCreate new features if needed\nDocument all cleaning steps for reproducibility ## Data Transformation\nEncode categorical variables (one-hot, label encoding)\nScale numerical features (min-max, z-score)\nLog-transform skewed data if needed\nAggregate or bin data if needed\nDocument all transformation steps for reproducibility ## Data Splitting\nSplit data into training, validation, and test sets (e.g., 70/15/15)\nEnsure stratification for classification tasks\nUse random seed for reproducibility\nDocument the splitting strategy ## Feature Selection\nIdentify relevant features using correlation, importance scores, or domain knowledge\nRemove redundant or irrelevant features\nDocument the feature selection process ## Final Dataset Preparation\nEnsure final datasets are clean and ready for modeling\nSave datasets in appropriate formats (CSV, RDS, etc.)\nDocument the final dataset structure and contents\nReview all steps taken in data preparation for completeness and accuracy",
+    "crumbs": [
+      "Modeling",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Data Preparation</span>"
+    ]
+  },
+  {
+    "objectID": "modeling.html",
+    "href": "modeling.html",
+    "title": "4  Build Model",
+    "section": "",
+    "text": "4.1 Model\nThis chapter covers the process of building machine learning models using R, with a focus on best practices for MLOps. We will explore various techniques and tools to ensure that our models are robust, scalable, and maintainable.\nModel are mathematical tools that can describe a system and capture relationships in the data given to them (Kuhn and Silge 2023). Models in context of Machine Learning can be used for various purposes, such as prediction, classification, clustering, or recommendation. Models are typically trained on a dataset and then evaluated on a separate dataset to measure their performance.\nMenurut (Kuhn and Silge 2023), model dapat dikategorikan menjadi beberapa jenis, antara lain:\nTujuan model deskriptif adalah untuk mendeskripsikan atau mengilustrasikan karakteristik suatu data. Analisisnya mungkin hanya bertujuan untuk menekankan secara visual suatu tren atau artefak dalam data.\nModel ini hanya bertujuan merangkum atau memvisualisasikan pola data, tanpa melakukan inferensi atau prediksi. Contoh model deskriptif adalah garis smoothing pada grafik scatterplot untuk melihat pola hubungan dua peubah numerik.\nlibrary(ggplot2)\n\nggplot(mtcars, aes(x = hp, y = mpg)) + geom_point() + geom_smooth(method = \"loess\",\n  se = FALSE, color = \"blue\") + labs(title = \"Scatterplot of Horse Power vs. Distance MPG\",\n  x = \"Horse Power\", y = \"Distance MPG\")\nContoh lain adalah analisis komponen utama (PCA) yang biasanya menggunakan visualisasi menggunakan Biplot.\n# Biplot PCA\nlibrary(ggfortify)\n\npca_result &lt;- prcomp(iris[, -5], scale. = TRUE)\nautoplot(pca_result, data = iris, colour = \"Species\") + geom_hline(yintercept = 0,\n  linetype = \"dashed\", color = \"grey\") + geom_vline(xintercept = 0,\n  linetype = \"dashed\", color = \"grey\") + labs(title = \"PCA Biplot of Iris Dataset\") +\n  theme_minimal()\nContoh lain adalah clustering yang biasanya divisualisasikan menggunakan dendrogram atau scatterplot dengan pewarnaan berdasarkan klaster.\n# Dendrogram Clustering\nlibrary(cluster)\ndata(\"USArrests\")\ndist_matrix &lt;- dist(USArrests)\nhc &lt;- hclust(dist_matrix)\nplot(hc, main = \"Dendrogram of USArrests Dataset\")\nTujuan model inferensial adalah untuk menguji hipotesis atau membuat inferensi tentang populasi berdasarkan sampel data. Model ini biasanya digunakan untuk mengidentifikasi hubungan antara variabel dan menentukan signifikansi statistik dari hubungan tersebut.\nContoh model inferensial adalah regresi linier, regresi logistik, ANOVA, dan uji-t. Misalnya, dalam regresi linier, kita dapat menguji apakah ada hubungan yang signifikan antara variabel independen dan dependen.\n# Regresi Linier\nmodel &lt;- lm(mpg ~ hp + wt, data = mtcars)\nsummary(model)\n\n## \n## Call:\n## lm(formula = mpg ~ hp + wt, data = mtcars)\n## \n## Residuals:\n##    Min     1Q Median     3Q    Max \n## -3.941 -1.600 -0.182  1.050  5.854 \n## \n## Coefficients:\n##             Estimate Std. Error t value Pr(&gt;|t|)    \n## (Intercept) 37.22727    1.59879  23.285  &lt; 2e-16 ***\n## hp          -0.03177    0.00903  -3.519  0.00145 ** \n## wt          -3.87783    0.63273  -6.129 1.12e-06 ***\n## ---\n## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n## \n## Residual standard error: 2.593 on 29 degrees of freedom\n## Multiple R-squared:  0.8268, Adjusted R-squared:  0.8148 \n## F-statistic: 69.21 on 2 and 29 DF,  p-value: 9.109e-12\nDalam contoh di atas, kita menguji apakah variabel hp (horse power) dan wt (weight) memiliki pengaruh signifikan terhadap mpg (miles per gallon).\nTujuan model prediktif adalah untuk memprediksi nilai atau kategori dari variabel target berdasarkan fitur atau variabel input. Model ini biasanya digunakan dalam konteks machine learning untuk membuat prediksi pada data baru yang belum pernah dilihat sebelumnya.\nContoh model prediktif yang paling sederhana adalah regresi linier untuk prediksi nilai kontinu dan regresi logistik untuk prediksi kategori biner. Misalnya, dalam regresi logistik, kita dapat memprediksi apakah seorang pelanggan akan membeli produk (ya/tidak) berdasarkan fitur seperti usia, pendapatan, dan preferensi.\nContoh model prediktif lainnya adalah decision tree, random forest, support vector machine (SVM), dan neural networks. Misalnya, dalam klasifikasi menggunakan decision tree, kita dapat memprediksi apakah seorang pelanggan akan membeli produk berdasarkan fitur seperti usia, pendapatan, dan preferensi.\n# Decision Tree\nlibrary(rpart)\nlibrary(rpart.plot)\nmodel &lt;- rpart(Species ~ ., data = iris)\nrpart.plot(model, main = \"Decision Tree for Iris Species\")\n\n\n\n\n\n\n\npredict(model, newdata = iris[1:5, ], type = \"class\")\n\n##      1      2      3      4      5 \n## setosa setosa setosa setosa setosa \n## Levels: setosa versicolor virginica\nDalam contoh di atas, kita membangun sebuah pohon keputusan untuk memprediksi spesies bunga iris berdasarkan fitur-fiturnya.\nDi buku ini kita akan lebih fokus kepada model prediktif.",
+    "crumbs": [
+      "Modeling",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Build Model</span>"
+    ]
+  },
+  {
+    "objectID": "modeling.html#model",
+    "href": "modeling.html#model",
+    "title": "4  Build Model",
+    "section": "",
+    "text": "Descriptive models\n\n\n\n\n\n\n\n\n\nInferential models\n\n\n\n\n\n\nPredictive models",
+    "crumbs": [
+      "Modeling",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Build Model</span>"
+    ]
+  },
+  {
+    "objectID": "modeling.html#workflow-modeling-dengan-tidymodels",
+    "href": "modeling.html#workflow-modeling-dengan-tidymodels",
+    "title": "4  Build Model",
+    "section": "4.2 Workflow modeling dengan tidymodels",
+    "text": "4.2 Workflow modeling dengan tidymodels\nWorkflow is sequence of computational operations related to modeling (Kuhn and Silge 2023). Dalam konteks machine learning, workflow mencakup semua langkah yang diperlukan untuk membangun, melatih, mengevaluasi, dan menerapkan model. Dalam software pemrograman untuk modeling machine learning yang lain, seperti Python, workflow ini biasanya disebut dengan pipeline. Di R, khususnya ketika menggunakan tidyverse-base package, istilah pipeline sudah cukup umum digunakan untuk merujuk proses berantai menggunakan operator pipe seperti %&gt;% atau |&gt;. Kita dapat menggunakan paket tidymodels untuk membangun workflow modeling yang terstruktur dan efisien.\n\n4.2.1 Data splitting (train/test/validation)\nData splitting adalah langkah awal yang penting dalam workflow modeling. Tujuannya adalah untuk membagi dataset menjadi beberapa subset, biasanya terdiri dari data pelatihan (training set), data pengujian (testing set), dan kadang-kadang data validasi (validation set). Pembagian ini memungkinkan kita untuk melatih model pada satu subset data dan menguji kinerjanya pada subset data yang berbeda, sehingga membantu menghindari overfitting dan memastikan bahwa model dapat menggeneralisasi dengan baik ke data baru.\n\nlibrary(tidymodels)\nset.seed(123)\ndata(iris)\n# Membagi data menjadi training (80%) dan testing (20%)\ndata_split &lt;- initial_split(iris, prop = 0.8)\ntrain_data &lt;- training(data_split)\ntest_data &lt;- testing(data_split)\n# Jika diperlukan, kita juga dapat membuat validation set\n# dari training set\ntrain_split &lt;- initial_split(train_data, prop = 0.8)\ntrain_data_final &lt;- training(train_split)\nvalidation_data &lt;- testing(train_split)\n\n\n\n4.2.2 Cross-validation\nCross-validation adalah teknik evaluasi model yang digunakan untuk menilai seberapa baik model dapat menggeneralisasi ke data yang tidak terlihat sebelumnya. Teknik ini melibatkan pembagian data pelatihan menjadi beberapa subset (folds), di mana model dilatih pada beberapa subset dan diuji pada subset yang tersisa. Proses ini diulang beberapa kali sehingga setiap subset digunakan sebagai data uji setidaknya sekali. Hasil dari setiap iterasi kemudian dirata-rata untuk memberikan estimasi kinerja model yang lebih stabil dan andal.\n\n# Membuat 5-fold cross-validation pada data pelatihan\nset.seed(123)\ncv_folds &lt;- vfold_cv(train_data, v = 5)\n\n\n\n4.2.3 Preprocessing (recipe)\nPreprocessing adalah langkah penting dalam workflow modeling yang melibatkan transformasi dan persiapan data sebelum digunakan untuk melatih model. Proses ini dapat mencakup berbagai teknik seperti normalisasi, standarisasi, penanganan nilai hilang, encoding variabel kategorikal, dan ekstraksi fitur. Dalam paket tidymodels, kita dapat menggunakan paket recipes untuk membuat resep preprocessing yang terstruktur dan mudah diterapkan. dengan menggunakan recipes, kita dapat mendefinisikan langkah-langkah preprocessing secara modular dan konsisten, sehingga memudahkan penerapan pada data pelatihan dan pengujian. Ketika menggunakan recipe di dalam workflow kita tidak perlu lagi melakukan penyiapan data secara terpisah dari proses modeling. Bisa dari data mentah yang strukturnya sama dengan data yang digunakan untuk recipe, maka pre-processing data akan berjalan secara otomatis.\n\nlibrary(recipes)\n# Membuat resep preprocessing\nrecipe &lt;- recipe(Species ~ ., data = train_data) %&gt;%\n  step_normalize(all_numeric_predictors()) %&gt;%\n  step_dummy(all_nominal_predictors())\n# Melihat ringkasan resep\nsummary(recipe)\n\n## # A tibble: 5 × 4\n##   variable     type      role      source  \n##   &lt;chr&gt;        &lt;list&gt;    &lt;chr&gt;     &lt;chr&gt;   \n## 1 Sepal.Length &lt;chr [2]&gt; predictor original\n## 2 Sepal.Width  &lt;chr [2]&gt; predictor original\n## 3 Petal.Length &lt;chr [2]&gt; predictor original\n## 4 Petal.Width  &lt;chr [2]&gt; predictor original\n## 5 Species      &lt;chr [3]&gt; outcome   original\n\n# Mempersiapkan resep\nprepped_recipe &lt;- prep(recipe, training = train_data)\n# Menerapkan resep pada data pelatihan dan pengujian\ntrain_data_prepped &lt;- bake(prepped_recipe, new_data = train_data)\ntest_data_prepped &lt;- bake(prepped_recipe, new_data = test_data)\n\n\n\n4.2.4 Model specification\nModel specification adalah langkah di mana kita mendefinisikan jenis model yang akan digunakan, termasuk algoritma, parameter, dan hyperparameter yang relevan. Dalam paket tidymodels, kita dapat menggunakan paket parsnip untuk menentukan spesifikasi model dengan cara yang konsisten dan mudah dipahami.\n\nlibrary(parsnip)\n# Mendefinisikan spesifikasi model decision tree\nmodel_spec &lt;- decision_tree(mode = \"classification\") %&gt;%\n  set_engine(\"rpart\")\n# Melihat ringkasan spesifikasi model\nsummary(model_spec)\n\n##                       Length Class    Mode     \n## args                  3      -none-   list     \n## eng_args              0      quosures list     \n## mode                  1      -none-   character\n## user_specified_mode   1      -none-   logical  \n## method                0      -none-   NULL     \n## engine                1      -none-   character\n## user_specified_engine 1      -none-   logical\n\n\n\n\n4.2.5 Workflow assembly\nWorkflow assembly adalah langkah di mana kita menggabungkan semua komponen workflow, termasuk preprocessing, model specification, dan data splitting, menjadi satu kesatuan yang terstruktur. Dalam paket tidymodels, kita dapat menggunakan paket workflows untuk membuat workflow yang mudah dikelola dan diterapkan.\n\nlibrary(workflows)\n# Membuat workflow\nworkflow &lt;- workflow() %&gt;%\n  add_recipe(recipe) %&gt;%\n  add_model(model_spec)\n# Melihat ringkasan workflow\nsummary(workflow)\n\n##         Length Class      Mode   \n## pre     3      stage_pre  list   \n## fit     2      stage_fit  list   \n## post    2      stage_post list   \n## trained 1      -none-     logical\n\n\n\n\n4.2.6 Model training\nModel training adalah proses di mana kita melatih model menggunakan data pelatihan yang telah diproses. Dalam paket tidymodels, kita dapat menggunakan fungsi fit() untuk melatih model yang telah ditentukan dalam workflow.\n\n# Melatih model menggunakan workflow\nfitted_model &lt;- fit(workflow, data = train_data)\n# Melihat ringkasan model yang telah dilatih\nsummary(fitted_model)\n\n##         Length Class      Mode   \n## pre     3      stage_pre  list   \n## fit     2      stage_fit  list   \n## post    2      stage_post list   \n## trained 1      -none-     logical",
+    "crumbs": [
+      "Modeling",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Build Model</span>"
+    ]
+  },
+  {
+    "objectID": "modeling.html#algoritma-machine-learning",
+    "href": "modeling.html#algoritma-machine-learning",
+    "title": "4  Build Model",
+    "section": "4.3 Algoritma Machine Learning",
+    "text": "4.3 Algoritma Machine Learning\nBerikut adalah beberapa algoritma machine learning yang umum digunakan, yang dapat diimplementasikan menggunakan paket tidymodels di R.",
+    "crumbs": [
+      "Modeling",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Build Model</span>"
+    ]
+  },
+  {
+    "objectID": "modeling.html#baseline-model-regresilogistic-regression",
+    "href": "modeling.html#baseline-model-regresilogistic-regression",
+    "title": "4  Build Model",
+    "section": "4.4 Baseline model (regresi/logistic regression)",
+    "text": "4.4 Baseline model (regresi/logistic regression)\n\nLinear regression\nLogistic regression\nk-Nearest Neighbors (kNN)\nNaive Bayes\nDecision tree",
+    "crumbs": [
+      "Modeling",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Build Model</span>"
+    ]
+  },
+  {
+    "objectID": "modeling.html#hyperparameter-tuning-dengan-tune",
+    "href": "modeling.html#hyperparameter-tuning-dengan-tune",
+    "title": "4  Build Model",
+    "section": "5.1 Hyperparameter tuning dengan tune",
+    "text": "5.1 Hyperparameter tuning dengan tune\n\nGrid search\nRandom search\nBayesian optimization\nRace Anova",
+    "crumbs": [
+      "Modeling",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Build Model</span>"
+    ]
+  },
+  {
+    "objectID": "modeling.html#model-comparison-selection",
+    "href": "modeling.html#model-comparison-selection",
+    "title": "4  Build Model",
+    "section": "5.2 Model comparison & selection",
+    "text": "5.2 Model comparison & selection\n\nCross-validation\nPerformance metrics (accuracy, precision, recall, F1-score, AUC, RMSE, dll.)\nModel interpretability (SHAP, LIME, dll.)\nFinal model selection\nSave final model (RDS, vetiver, dll.)\nDocument model development process\nReview all steps taken in model development for completeness and accuracy ## Model deployment preparation\nEnsure model is ready for deployment\nPackage model with necessary dependencies\nCreate API endpoints if needed\nDocument deployment process\nReview all steps taken in deployment preparation for completeness and accuracy\nModel monitoring setup\nSet up monitoring tools (Prometheus, Grafana, dll.)\nDefine monitoring metrics (latency, throughput, error rates, dll.)\nCreate alerts for performance degradation\nDocument monitoring setup\nReview all steps taken in monitoring setup for completeness and accuracy ## Kesimpulan pembangunan model\nRingkasan temuan utama\nLangkah selanjutnya dalam deployment dan monitoring model ## Model interpretability\nSHAP\nLIME\nPartial dependence plots\nFeature importance\nModel explainability tools ## Model evaluation\nConfusion matrix\nROC curve\nPrecision-recall curve\nRegression metrics (MAE, MSE, RMSE, R²)\nClassification metrics (accuracy, precision, recall, F1-score, AUC)\nCross-validation techniques\nOverfitting vs underfitting\nBias-variance tradeoff ## Model tuning\nHyperparameter tuning techniques\nGrid search\nRandom search\nBayesian optimization\nEarly stopping\nRegularization techniques (L1, L2, dropout)\nEnsemble methods (bagging, boosting, stacking) ## Model deployment\nModel serialization (RDS, vetiver, dll.)\nCreating API endpoints with plumber\nContainerization with Docker\nContinuous integration/continuous deployment (CI/CD) pipelines\nCloud deployment options (AWS, GCP, Azure, dll.)\nMonitoring and logging\n\n\n\n\n\nKuhn, Max, and Julia Silge. 2023. Tidy Modeling with r. USA: O’Reilly Media, Inc. https://www.tmwr.org/.",
+    "crumbs": [
+      "Modeling",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Build Model</span>"
+    ]
+  },
+  {
+    "objectID": "evaluation.html",
+    "href": "evaluation.html",
+    "title": "5  Model Evaluation",
+    "section": "",
+    "text": "5.1 Evaluasi model",
+    "crumbs": [
+      "Modeling",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Model Evaluation</span>"
+    ]
+  },
+  {
+    "objectID": "evaluation.html#evaluasi-model",
+    "href": "evaluation.html#evaluasi-model",
+    "title": "5  Model Evaluation",
+    "section": "",
+    "text": "Confusion matrix\nAccuracy\nPrecision\nRecall\nF1-score\nROC curve\nAUC\nPrecision-recall curve\nRMSE\nMAE\nR²\nAdjusted R²\nCross-validation results\nResidual analysis\nModel calibration\nModel robustness tests\nDocument evaluation results\nReview all evaluation steps for completeness and accuracy",
+    "crumbs": [
+      "Modeling",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Model Evaluation</span>"
+    ]
+  },
+  {
+    "objectID": "deployment.html",
+    "href": "deployment.html",
+    "title": "6  Deployment",
+    "section": "",
+    "text": "6.1 Konsep deployment (batch vs online serving)\nDeployment adalah tahap di mana model yang telah dikembangkan dan divalidasi dipindahkan ke lingkungan produksi sehingga dapat digunakan untuk membuat prediksi pada data baru. Proses deployment melibatkan beberapa langkah penting untuk memastikan bahwa model berfungsi dengan baik dan dapat diakses oleh pengguna atau sistem lain. Langkah-langkah utama dalam proses deployment meliputi:\n- Persiapan Model: Pastikan model telah disimpan dalam format yang sesuai dan siap untuk digunakan. Ini termasuk menyimpan model beserta semua dependensi yang diperlukan untuk menjalankannya.\n- Pembuatan API: Gunakan alat seperti Plumber untuk membuat API yang memungkinkan model diakses melalui permintaan HTTP. API ini akan menerima data input, menjalankan model, dan mengembalikan hasil prediksi.\n- Pengujian: Lakukan pengujian menyeluruh pada API dan model untuk memastikan bahwa semuanya berfungsi dengan baik. Ini termasuk pengujian fungsional, pengujian beban, dan pengujian keamanan.\n- Penerapan ke Lingkungan Produksi: Deploy API dan model ke lingkungan produksi, seperti server cloud atau layanan hosting. Pastikan bahwa lingkungan produksi memiliki sumber daya yang cukup untuk menangani permintaan prediksi.\n- Pemantauan: Setelah model diterapkan, penting untuk memantau kinerjanya secara terus-menerus. Ini termasuk memantau metrik kinerja, penggunaan sumber daya, dan log kesalahan.\n- Pembaruan dan Pemeliharaan: Siapkan proses untuk memperbarui model secara berkala berdasarkan data baru atau perubahan dalam lingkungan bisnis. Ini termasuk retraining model dan redeploying versi baru dari model.\nDengan mengikuti langkah-langkah ini, kita dapat memastikan bahwa model machine learning yang telah dikembangkan dapat diakses dan digunakan secara efektif dalam lingkungan produksi, serta dapat dipelihara dan ditingkatkan seiring waktu.\nDeployment model machine learning dapat dilakukan dalam dua mode utama: batch serving dan online serving. Batch serving melibatkan pemrosesan sejumlah besar data sekaligus pada interval waktu tertentu. Dalam mode ini, data dikumpulkan selama periode waktu tertentu, kemudian model dijalankan untuk menghasilkan prediksi untuk seluruh kumpulan data tersebut. Batch serving cocok untuk kasus penggunaan di mana prediksi tidak perlu dilakukan secara real-time, seperti analisis laporan bulanan atau pembaruan inventaris harian. Keuntungan dari batch serving adalah efisiensi dalam pemrosesan data besar dan kemampuan untuk mengoptimalkan sumber daya komputasi. Namun, kelemahannya adalah adanya keterlambatan antara pengumpulan data dan penerimaan hasil prediksi. Di sisi lain, online serving melibatkan pemrosesan data secara real-time atau hampir real-time. Dalam mode ini, model diakses melalui API atau layanan web yang memungkinkan pengguna atau sistem lain untuk mengirimkan permintaan prediksi satu per satu. Online serving cocok untuk kasus penggunaan di mana prediksi harus dilakukan segera setelah data tersedia, seperti rekomendasi produk saat pengguna menjelajah situs web atau deteksi penipuan dalam transaksi keuangan. Keuntungan dari online serving adalah kemampuan untuk memberikan respons cepat dan interaktif kepada pengguna. Namun, tantangannya termasuk kebutuhan akan infrastruktur yang dapat menangani permintaan secara terus-menerus dan memastikan ketersediaan serta skalabilitas layanan. Dengan memahami perbedaan antara batch serving dan online serving, kita dapat memilih pendekatan yang paling sesuai dengan kebutuhan bisnis dan teknis dari aplikasi machine learning yang kita kembangkan.",
+    "crumbs": [
+      "ML Operations",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Deployment</span>"
+    ]
+  },
+  {
+    "objectID": "deployment.html#deploy-dengan-vetiver-plumber",
+    "href": "deployment.html#deploy-dengan-vetiver-plumber",
+    "title": "6  Deployment",
+    "section": "6.2 Deploy dengan vetiver + plumber",
+    "text": "6.2 Deploy dengan vetiver + plumber\nDeployment model machine learning menggunakan vetiver dan plumber adalah pendekatan yang efisien untuk membuat model dapat diakses melalui API web. Berikut adalah langkah-langkah utama dalam proses deployment menggunakan kedua alat ini:\n\n6.2.1 Siapkan model untuk deployment\nModel yang telah dilatih dan divalidasi perlu disiapkan untuk deployment. Ini melibatkan menyimpan model dalam format yang sesuai dan memastikan bahwa semua dependensi yang diperlukan untuk menjalankan model tersedia. Vetiver menyediakan fungsi untuk menyimpan model beserta metadata yang relevan, seperti versi model dan informasi tentang lingkungan pelatihan.\n\n\n6.2.2 Buat API dengan plumber\nPlumber adalah paket R yang memungkinkan kita untuk membuat API web dari fungsi R. Dengan plumber, kita dapat mendefinisikan endpoint API yang menerima data input, menjalankan model, dan mengembalikan hasil prediksi. Berikut adalah langkah-langkah untuk membuat API dengan plumber: 1. Instal dan muat paket plumber: Pastikan paket plumber telah diinstal dan dimuat dalam lingkungan R Anda.\n2. Definisikan fungsi prediksi: Buat fungsi R yang menerima input data, menjalankan model, dan mengembalikan hasil prediksi.\n3. Buat file plumber: Buat file R yang mendefinisikan endpoint API menggunakan anotasi plumber. Misalnya, gunakan #* @post /predict untuk mendefinisikan endpoint prediksi. 4. Jalankan API: Gunakan fungsi pr() dari plumber untuk menjalankan API dan mendengarkan permintaan pada port tertentu.\nKamu dapat menguji API secara lokal menggunakan alat seperti Postman atau curl, atau dengan R menggunakan bantuan package hhttr atau httr2 untuk memastikan bahwa semuanya berfungsi dengan baik sebelum menerapkannya ke lingkungan produksi.\n\n\n6.2.3 Simpan model dengan vetiver + pins\nVetiver bekerja sama dengan pins untuk menyimpan dan mengelola versi model machine learning. Berikut adalah langkah-langkah untuk menyimpan model menggunakan vetiver dan pins: 1. Instal dan muat paket vetiver dan pins: Pastikan kedua paket telah diinstal dan dimuat dalam lingkungan R Anda.\n2. Buat pin board: Gunakan pins untuk membuat pin board yang akan digunakan untuk menyimpan model. Pin board dapat berupa direktori lokal, layanan cloud, atau database.\n3. Simpan model: Gunakan fungsi dari vetiver untuk menyimpan model ke pin board yang telah dibuat. Vetiver akan mengelola versi model dan metadata yang relevan.\n4. Muat model: Ketika API menerima permintaan prediksi, gunakan vetiver untuk memuat versi model yang sesuai dari pin board.\n\n\n6.2.4 Buat API endpoint\nSetelah model disimpan dan API dibuat, pastikan untuk mendefinisikan endpoint API yang sesuai untuk menerima permintaan prediksi. Gunakan anotasi plumber untuk mendefinisikan endpoint, metode HTTP yang digunakan (misalnya POST), dan format data input/output.\n\n\n6.2.5 Test API dengan httr2 / curl\nSetelah API dibuat, penting untuk menguji fungsionalitasnya untuk memastikan bahwa model berfungsi dengan baik dan dapat diakses melalui endpoint yang telah didefinisikan. Kamu dapat menggunakan alat seperti httr2 atau curl untuk mengirim permintaan ke API dan memeriksa respons yang diterima. Berikut adalah langkah-langkah untuk menguji API: 1. Instal dan muat paket httr2: Pastikan paket httr2 telah diinstal dan dimuat dalam lingkungan R Anda. 2. Kirim permintaan ke API: Gunakan fungsi dari httr2 untuk mengirim permintaan POST ke endpoint API dengan data input yang sesuai. 3. Periksa respons: Tinjau respons yang diterima dari API untuk memastikan bahwa hasil prediksi sesuai dengan yang diharapkan.",
+    "crumbs": [
+      "ML Operations",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Deployment</span>"
+    ]
+  },
+  {
+    "objectID": "deployment.html#deploy-ke-server-cloud",
+    "href": "deployment.html#deploy-ke-server-cloud",
+    "title": "6  Deployment",
+    "section": "6.3 Deploy ke server / cloud",
+    "text": "6.3 Deploy ke server / cloud\nSetelah API dan model telah diuji secara lokal, langkah selanjutnya adalah menerapkannya ke lingkungan produksi, seperti server cloud atau layanan hosting. Berikut adalah beberapa opsi populer untuk deployment ke cloud: - DigitalOcean: Layanan cloud yang menyediakan server virtual (droplets) yang dapat digunakan untuk menjalankan API dan model. DigitalOcean menawarkan kemudahan penggunaan dan harga yang kompetitif. - AWS (Amazon Web Services): Platform cloud yang menyediakan berbagai layanan untuk deployment aplikasi, termasuk EC2 untuk menjalankan server virtual dan Lambda untuk menjalankan fungsi tanpa server. AWS menawarkan skalabilitas tinggi dan berbagai alat untuk manajemen infrastruktur. - Azure: Layanan cloud dari Microsoft yang menyediakan berbagai layanan untuk deployment aplikasi, termasuk Azure App Service untuk menjalankan aplikasi web dan Azure Functions untuk menjalankan fungsi tanpa server. Azure menawarkan integrasi yang baik dengan produk Microsoft lainnya. - GCP (Google Cloud Platform): Platform cloud dari Google yang menyediakan berbagai layanan untuk deployment aplikasi, termasuk Compute Engine untuk menjalankan server virtual dan Cloud Functions untuk menjalankan fungsi tanpa server. GCP menawarkan integrasi yang baik dengan layanan Google lainnya. - Heroku: Platform cloud yang memudahkan deployment aplikasi web dengan fokus pada kemudahan penggunaan. Heroku mendukung berbagai bahasa pemrograman, termasuk R, dan menyediakan integrasi dengan Git untuk manajemen versi. - Render: Layanan cloud yang menawarkan kemudahan deployment aplikasi web dan API. Render mendukung berbagai bahasa pemrograman dan menyediakan integrasi dengan Git untuk manajemen versi. Render menawarkan kemudahan penggunaan dan harga yang kompetitif, menjadikannya pilihan yang baik untuk deployment aplikasi R. - Fly.io: Platform cloud yang memungkinkan deployment aplikasi di berbagai lokasi geografis dengan mudah. Fly.io mendukung berbagai bahasa pemrograman dan menyediakan integrasi dengan Git untuk manajemen versi. Fly.io menawarkan kemudahan penggunaan dan harga yang kompetitif, menjadikannya pilihan yang baik untuk deployment aplikasi R. - Railway: Platform cloud yang memudahkan deployment aplikasi web dan API dengan fokus pada kemudahan penggunaan. Railway mendukung berbagai bahasa pemrograman dan menyediakan integrasi dengan Git untuk manajemen versi. Railway menawarkan kemudahan penggunaan dan harga yang kompetitif, menjadikannya pilihan yang baik untuk deployment aplikasi R. - ShinyApps.io: Layanan hosting dari RStudio yang dirancang khusus untuk aplikasi Shiny, tetapi juga dapat digunakan untuk hosting API berbasis plumber. ShinyApps.io menawarkan kemudahan penggunaan dan integrasi yang baik dengan ekosistem R. - Posh: Platform cloud yang memudahkan deployment aplikasi web dan API dengan fokus pada kemudahan penggunaan. Posh mendukung berbagai bahasa pemrograman dan menyediakan integrasi dengan Git untuk manajemen versi. Posh menawarkan kemudahan penggunaan dan harga yang kompetitif, menjadikannya pilihan yang baik untuk deployment aplikasi R. - Vercel: Platform cloud yang memudahkan deployment aplikasi web dan API dengan fokus pada kemudahan penggunaan. Vercel mendukung berbagai bahasa pemrograman dan menyediakan integrasi dengan Git untuk manajemen versi. Vercel menawarkan kemudahan penggunaan dan harga yang kompetitif, menjadikannya pilihan yang baik untuk deployment aplikasi R. - Netlify: Platform cloud yang memudahkan deployment aplikasi web dan API dengan fokus pada kemudahan penggunaan. Netlify mendukung berbagai bahasa pemrograman dan menyediakan integrasi dengan Git untuk manajemen versi. Netlify menawarkan kemudahan penggunaan dan harga yang kompetitif, menjadikannya pilihan yang baik untuk deployment aplikasi R. - Civo: Platform cloud yang memudahkan deployment aplikasi web dan API dengan fokus pada kemudahan penggunaan. Civo mendukung berbagai bahasa pemrograman dan menyediakan integrasi dengan Git untuk manajemen versi. Civo menawarkan kemudahan penggunaan dan harga yang kompetitif, menjadikannya pilihan yang baik untuk deployment aplikasi R. - Cyclic: Platform cloud yang memudahkan deployment aplikasi web dan API dengan fokus pada kemudahan penggunaan. Cyclic mendukung berbagai bahasa pemrograman dan menyediakan integrasi dengan Git untuk manajemen versi. Cyclic menawarkan kemudahan penggunaan dan harga yang kompetitif, menjadikannya pilihan yang baik untuk deployment aplikasi R. - Codenow: Platform cloud yang memudahkan deployment aplikasi web dan API dengan fokus pada kemudahan penggunaan. Codenow mendukung berbagai bahasa pemrograman dan menyediakan integrasi dengan Git untuk manajemen versi. Codenow menawarkan kemudahan penggunaan dan harga yang kompetitif, menjadikannya pilihan yang baik untuk deployment aplikasi R. - Codelift: Platform cloud yang memudahkan deployment aplikasi web dan API dengan fokus pada kemudahan penggunaan. Codelift mendukung berbagai bahasa pemrograman dan menyediakan integrasi dengan Git untuk manajemen versi. Codelift menawarkan kemudahan penggunaan dan harga yang kompetitif, menjadikannya pilihan yang baik untuk deployment aplikasi R. - Codelab: Platform cloud yang memudahkan deployment aplikasi web dan API dengan fokus pada kemudahan penggunaan. Codelab mendukung berbagai bahasa pemrograman dan menyediakan integrasi dengan Git untuk manajemen versi. Codelab menawarkan kemudahan penggunaan dan harga yang kompetitif, menjadikannya pilihan yang baik untuk deployment aplikasi R. - Codeline: Platform cloud yang memudahkan deployment aplikasi web dan API dengan fokus pada kemudahan penggunaan. Codeline mendukung berbagai bahasa pemrograman dan menyediakan integrasi dengan Git untuk manajemen versi. Codeline menawarkan kemudahan penggunaan dan harga yang kompetitif, menjadikannya pilihan yang baik untuk deployment aplikasi R. - Codelink: Platform cloud yang memudahkan deployment aplikasi web dan API dengan fokus pada kemudahan penggunaan. Codelink mendukung berbagai bahasa pemrograman dan menyediakan integrasi dengan Git untuk manajemen versi. Codelink menawarkan kemudahan penggunaan dan harga yang kompetitif, menjadikannya pilihan yang baik untuk deployment aplikasi R.",
+    "crumbs": [
+      "ML Operations",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Deployment</span>"
+    ]
+  },
+  {
+    "objectID": "deployment.html#deploy-dengan-docker-opsional-advanced",
+    "href": "deployment.html#deploy-dengan-docker-opsional-advanced",
+    "title": "6  Deployment",
+    "section": "6.4 Deploy dengan Docker (opsional / advanced)",
+    "text": "6.4 Deploy dengan Docker (opsional / advanced)\nDocker adalah platform yang memungkinkan kita untuk mengemas aplikasi dan semua dependensinya ke dalam sebuah container yang dapat dijalankan di berbagai lingkungan. Menggunakan Docker untuk deployment model machine learning memiliki beberapa keuntungan, seperti konsistensi lingkungan, kemudahan skalabilitas, dan isolasi aplikasi. Berikut adalah langkah-langkah utama dalam proses deployment menggunakan Docker: 1. Instal Docker: Pastikan Docker telah diinstal pada mesin lokal atau server tempat Anda akan menjalankan container. 2. Buat Dockerfile: Buat file bernama Dockerfile yang berisi instruksi untuk membangun image Docker. Dockerfile harus mencakup langkah-langkah untuk menginstal R, paket yang diperlukan (seperti vetiver, plumber, pins), menyalin kode API dan model ke dalam image, serta mendefinisikan perintah untuk menjalankan API. 3. Build Docker Image: Gunakan perintah docker build untuk membuat image Docker dari Dockerfile yang telah dibuat. Berikan tag pada image untuk memudahkan identifikasi. 4. Run Docker Container: Gunakan perintah docker run untuk menjalankan container dari image yang telah dibuat. Pastikan untuk memetakan port yang digunakan oleh API di dalam container ke port pada host agar API dapat diakses dari luar. 5. Test API dalam Container: Setelah container berjalan, uji API untuk memastikan bahwa model berfungsi dengan baik di dalam lingkungan container. 6. Deploy ke Server/Cloud: Setelah image Docker telah diuji secara lokal, Anda dapat mendorong image ke registry Docker (seperti Docker Hub) dan menariknya ke server atau layanan cloud untuk menjalankan container di lingkungan produksi. 7. Pemantauan dan Pemeliharaan: Pantau kinerja container dan API secara terus-menerus, serta siapkan proses untuk memperbarui image Docker dan redeploy container jika diperlukan.\n\n6.4.1 Konsep container vs VM\nContainer adalah unit perangkat lunak yang mengemas kode aplikasi dan semua dependensinya sehingga aplikasi dapat dijalankan secara konsisten di berbagai lingkungan. Container berbagi kernel sistem operasi host, yang membuatnya lebih ringan dan efisien dibandingkan dengan mesin virtual (VM). Container dapat dimulai dan dihentikan dengan cepat, serta memungkinkan skalabilitas yang lebih baik karena penggunaan sumber daya yang lebih efisien. Di sisi lain, mesin virtual (VM) adalah lingkungan yang sepenuhnya terisolasi yang menjalankan sistem operasi lengkap di atas hypervisor. VM memiliki overhead yang lebih besar karena setiap VM memerlukan salinan lengkap dari sistem operasi, yang dapat mengakibatkan penggunaan sumber daya yang lebih tinggi. Meskipun VM menawarkan isolasi yang lebih kuat, mereka cenderung lebih lambat untuk memulai dan memerlukan lebih banyak sumber daya dibandingkan dengan container. Dengan memahami perbedaan antara container dan VM, kita dapat memilih pendekatan yang paling sesuai untuk kebutuhan deployment aplikasi machine learning kita.\n\n\n6.4.2 Contoh Dockerfile untuk vetiver API\nDockerfile adalah file teks yang berisi serangkaian instruksi untuk membangun image Docker. Agar dapat menjalankan API Plumber dan vetiver di Docker ada beberapa hal yang perlu diperhatikan. Karena Docker container biasanya berjalan di lingkungan yang minimalis, kita perlu memastikan bahwa semua dependensi yang diperlukan untuk menjalankan API dan model telah diinstal. Docker umumnya menggunakan sistem operasi berbasis Linux, sehingga kita perlu menyesuaikan instalasi paket dan dependensi sesuai dengan lingkungan tersebut. Karena kita menggunakan R, kita dapat memulai Dockerfile dengan image dasar R yang sudah ada. Image dasar ini sudah memiliki R terinstal dan berbasis Linux, sehingga kita tidak perlu menginstal Linux (Ubuntu atau yang lainnya) dan R dari awal. ketika memilih image dasar, kita dapat mempertimbangkan beberapa opsi populer seperti r-base, rocker/r-ver, atau rocker/plumber. Image r-base adalah image dasar R yang paling sederhana, sementara rocker/r-ver menyediakan berbagai versi R yang dapat dipilih sesuai kebutuhan. Image rocker/plumber sudah dilengkapi dengan paket plumber, sehingga memudahkan kita dalam membuat API. Selain itu, kita juga perlu memastikan bahwa image dasar yang kita pilih kompatibel dengan paket vetiver dan pins yang akan kita gunakan untuk menyimpan dan mengelola model. Hal lain yang perlu diperhatkan adalah versi R yang digunakan dalam image dasar. Pastikan versi R tersebut sesuai dengan versi yang digunakan saat mengembangkan model dan API. Ini penting untuk menghindari masalah kompatibilitas paket yang mungkin timbul akibat perbedaan versi R. Umunya image dasar r-base:latest atau rocker/r-ver:latest sudah cukup untuk kebanyakan kasus, tetapi jika kita memerlukan versi R tertentu, kita dapat memilih image yang sesuai, misalnya rocker/r-ver:4.5.0 untuk R versi 4.5.0.\nSetelah memilih image dasar, kita dapat melanjutkan dengan menginstal paket yang diperlukan. Ini termasuk menginstal paket plumber, vetiver, dan pins dari CRAN jika belum tersedia di image R yang kita pilih. Kita dapat menggunakan perintah RUN R -e \"install.packages(...)\" dalam Dockerfile untuk menginstal paket-paket tersebut. Setelah itu, kita perlu menyalin kode API dan model ke dalam container. Ini dapat dilakukan dengan menggunakan perintah COPY dalam Dockerfile untuk menyalin file dari direktori lokal ke direktori dalam container. Pastikan untuk menyalin semua file yang diperlukan, termasuk skrip R untuk API, file model, dan file konfigurasi lainnya. Kita juga perlu mengatur direktori kerja dalam container menggunakan perintah WORKDIR untuk memastikan bahwa API dijalankan dari direktori yang benar.\nTerakhir, kita perlu mendefinisikan perintah untuk menjalankan API menggunakan plumber. Ini biasanya dilakukan dengan menggunakan perintah CMD dalam Dockerfile untuk menjalankan skrip R yang memulai API. Baris perintah ini harus memastikan bahwa API mendengarkan pada host 0.0.0.0 dan port yang sesuai agar dapat diakses dari luar container.\nBerikut adalah contoh Dockerfile untuk menjalankan API model machine learning menggunakan vetiver dan plumber:\n# Gunakan image dasar R\nFROM r-base:latest\n# Instal paket yang diperlukan\nRUN R -e \"install.packages(c('plumber', 'vetiver', 'pins'), repos='http://cran.r-project.org')\"\n# Salin kode API dan model ke dalam container\nCOPY . /app\nWORKDIR /app\n# Jalankan API menggunakan plumber\nCMD [\"R\", \"-e\", \"pr &lt;- plumber::plumb('api.R'); pr$run(host='0.0.0.0', port=8000)\"]\n\n\n6.4.3 Cara build & run container\nSetelah membuat Dockerfile, langkah selanjutnya adalah membangun image Docker dan menjalankan container dari image tersebut. Berikut adalah langkah-langkah untuk membangun dan menjalankan container: 1. Buka terminal: Akses terminal atau command prompt di mesin Anda. 2. Navigasi ke direktori proyek: Gunakan perintah cd untuk berpindah ke direktori tempat Dockerfile berada. 3. Build Docker image: Gunakan perintah berikut untuk membangun image Docker dari Dockerfile. Gantilah nama-image dengan nama yang Anda inginkan untuk image tersebut. bash    docker build -t nama-image . 4. Jalankan Docker container: Setelah image berhasil dibangun, gunakan perintah berikut untuk menjalankan container dari image tersebut. Gantilah nama-container dengan nama yang Anda inginkan untuk container tersebut, dan 8000:8000 dengan port yang sesuai jika diperlukan. bash    docker run -d -p 8000:8000 --name nama-container nama-image 5. Periksa container yang berjalan: Gunakan perintah berikut untuk memastikan bahwa container berjalan dengan baik. bash    docker ps 6. Test API dalam container: Gunakan alat seperti Postman atau curl untuk mengirim permintaan ke API yang berjalan di dalam container dan memeriksa respons yang diterima. bash    curl -X POST http://localhost:8000/predict -d '{\"input_data\": ...}' -H \"Content-Type: application/json\" 7. Hentikan dan hapus container (jika diperlukan): Jika Anda perlu menghentikan atau menghapus container, gunakan perintah berikut: bash    docker stop nama-container    docker rm nama-container Dengan mengikuti langkah-langkah ini, Anda dapat membangun dan menjalankan container Docker yang berisi API model machine learning Anda, sehingga dapat diakses dan digunakan dalam lingkungan produksi.",
+    "crumbs": [
+      "ML Operations",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Deployment</span>"
+    ]
+  },
+  {
+    "objectID": "monitoring.html",
+    "href": "monitoring.html",
+    "title": "7  Monitoring",
+    "section": "",
+    "text": "7.1 Model monitoring\nModel monitoring and maintenance involves tracking the performance of your machine learning model in production and making necessary updates to ensure it continues to perform well over time. This includes monitoring for model drift, data drift, and setting up alerts for performance degradation. Regular maintenance may involve retraining the model with new data, updating dependencies, and ensuring the infrastructure supporting the model is functioning correctly. Key activities include: - Monitor model performance - Set up alerts for performance degradation - Regularly retrain model with new data - Document monitoring and maintenance practices",
+    "crumbs": [
+      "ML Operations",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Monitoring</span>"
+    ]
+  },
+  {
+    "objectID": "monitoring.html#monitoring-api-performance-latency-error-rates",
+    "href": "monitoring.html#monitoring-api-performance-latency-error-rates",
+    "title": "7  Monitoring",
+    "section": "7.2 Monitoring API performance (latency, error rates)",
+    "text": "7.2 Monitoring API performance (latency, error rates)\nMonitoring API meansuring the performance of the API endpoints that serve your machine learning model. This includes tracking metrics such as latency (the time it takes for the API to respond to a request) and error rates (the percentage of requests that result in errors). Monitoring these metrics helps ensure that your model is accessible and performing well in production.",
+    "crumbs": [
+      "ML Operations",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Monitoring</span>"
+    ]
+  },
+  {
+    "objectID": "monitoring.html#monitoring-model-drift-data-drift",
+    "href": "monitoring.html#monitoring-model-drift-data-drift",
+    "title": "7  Monitoring",
+    "section": "7.3 Monitoring model drift & data drift",
+    "text": "7.3 Monitoring model drift & data drift\nModel drift refers to changes in the underlying data distribution that can lead to a decline in model performance over time. Data drift specifically refers to changes in the input data that the model receives. Monitoring for drift involves tracking key statistics of the input data and comparing them to the data used during model training. If significant drift is detected, it may be necessary to retrain the model with updated data.",
+    "crumbs": [
+      "ML Operations",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Monitoring</span>"
+    ]
+  },
+  {
+    "objectID": "monitoring.html#logging-alerting",
+    "href": "monitoring.html#logging-alerting",
+    "title": "7  Monitoring",
+    "section": "7.4 Logging & alerting",
+    "text": "7.4 Logging & alerting\nSetting up logging and alerting involves creating a system to log important events and metrics related to your machine learning model and its API. This can include logging requests, responses, errors, and performance metrics. Alerting involves setting up notifications (e.g., email, SMS, Slack) to inform you when certain thresholds are crossed, such as high error rates or significant drops in model performance. This helps ensure that you can quickly respond to issues that may arise in production.",
+    "crumbs": [
+      "ML Operations",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Monitoring</span>"
+    ]
+  },
+  {
+    "objectID": "monitoring.html#retraining-pipeline-manual-otomatis",
+    "href": "monitoring.html#retraining-pipeline-manual-otomatis",
+    "title": "7  Monitoring",
+    "section": "7.5 Retraining pipeline (manual & otomatis)",
+    "text": "7.5 Retraining pipeline (manual & otomatis)\nSetting up a retraining pipeline involves creating a process for updating your machine learning model with new data. This can be done manually, where you periodically retrain the model based on a schedule or when performance drops below a certain threshold. Alternatively, an automated retraining pipeline can be set up to automatically retrain the model whenever new data becomes available or when drift is detected. This ensures that your model remains up-to-date and continues to perform well over time. Key steps include:\n\nDefine criteria for retraining (e.g., time-based, performance-based)\nAutomate data collection and preprocessing\nSchedule retraining jobs\nValidate and test the retrained model\nDeploy the updated model to production",
+    "crumbs": [
+      "ML Operations",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Monitoring</span>"
+    ]
+  },
+  {
+    "objectID": "monitoring.html#integrasi-dengan-post-deployment-versioning",
+    "href": "monitoring.html#integrasi-dengan-post-deployment-versioning",
+    "title": "7  Monitoring",
+    "section": "7.6 Integrasi dengan Post-deployment Versioning",
+    "text": "7.6 Integrasi dengan Post-deployment Versioning\nIntegrating model monitoring and maintenance with post-deployment versioning involves ensuring that any updates or changes to the model are properly versioned and tracked. This includes:\n\nVersioning retrained models\nTracking changes in model performance over time\nDocumenting all updates and changes made to the model\nEnsuring that previous versions of the model can be rolled back to if necessary\nUsing version control tools to manage model versions and changes\nReviewing versioning practices to ensure completeness and accuracy",
+    "crumbs": [
+      "ML Operations",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Monitoring</span>"
+    ]
+  },
+  {
+    "objectID": "references.html",
+    "href": "references.html",
+    "title": "References",
+    "section": "",
+    "text": "Kuhn, Max, and Julia Silge. 2023. Tidy Modeling with r. USA:\nO’Reilly Media, Inc. https://www.tmwr.org/.",
+    "crumbs": [
+      "References"
+    ]
+  },
+  {
+    "objectID": "appendix.html",
+    "href": "appendix.html",
+    "title": "Appendix",
+    "section": "",
+    "text": "Setup environment R, Positron & Quarto",
+    "crumbs": [
+      "Appendix"
+    ]
+  },
+  {
+    "objectID": "appendix.html#setup-environment-r-positron-quarto",
+    "href": "appendix.html#setup-environment-r-positron-quarto",
+    "title": "Appendix",
+    "section": "",
+    "text": "Instalasi R, RStudio/Positron, dan Quarto",
+    "crumbs": [
+      "Appendix"
+    ]
+  },
+  {
+    "objectID": "appendix.html#instalasi-library-tidymodels-vetiver-plumber-dll.",
+    "href": "appendix.html#instalasi-library-tidymodels-vetiver-plumber-dll.",
+    "title": "Appendix",
+    "section": "Instalasi library (tidymodels, vetiver, plumber, dll.)",
+    "text": "Instalasi library (tidymodels, vetiver, plumber, dll.)\n\nInstalasi library yang dibutuhkan untuk proyek MLOps dengan R",
+    "crumbs": [
+      "Appendix"
+    ]
+  },
+  {
+    "objectID": "appendix.html#panduan-docker-dasar-opsional",
+    "href": "appendix.html#panduan-docker-dasar-opsional",
+    "title": "Appendix",
+    "section": "Panduan Docker dasar (opsional)",
+    "text": "Panduan Docker dasar (opsional)\n\nInstalasi Docker\nPembuatan Dockerfile sederhana\nBuild dan run container Docker",
+    "crumbs": [
+      "Appendix"
+    ]
+  },
+  {
+    "objectID": "appendix.html#kode-tambahan",
+    "href": "appendix.html#kode-tambahan",
+    "title": "Appendix",
+    "section": "Kode tambahan",
+    "text": "Kode tambahan\n\nKode tambahan yang mendukung praktik MLOps dengan R",
+    "crumbs": [
+      "Appendix"
+    ]
+  },
+  {
+    "objectID": "appendix.html#referensi-sumber-belajar-lebih-lanjut",
+    "href": "appendix.html#referensi-sumber-belajar-lebih-lanjut",
+    "title": "Appendix",
+    "section": "Referensi & sumber belajar lebih lanjut",
+    "text": "Referensi & sumber belajar lebih lanjut\n\nDaftar referensi dan sumber belajar untuk mendalami praktik MLOps dengan R\nDokumentasi resmi paket R yang digunakan\nArtikel dan tutorial terkait MLOps\nBuku dan sumber belajar lainnya\nKomunitas dan forum diskusi terkait MLOps dan R\nKursus online dan pelatihan terkait MLOps dan R\nContoh proyek MLOps dengan R di GitHub\nBlog dan artikel dari praktisi MLOps dengan R\nWebinar dan konferensi terkait MLOps dan R\nPodcast dan video terkait MLOps dan R\nNewsletter dan update terbaru tentang MLOps dan R\nMedia sosial dan grup diskusi terkait MLOps dan R\nTools dan platform terkait MLOps (misal: MLflow, Kubeflow, dll.)",
+    "crumbs": [
+      "Appendix"
+    ]
+  }
+]

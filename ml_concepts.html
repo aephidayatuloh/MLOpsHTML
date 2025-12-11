@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.32">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Machine Learning – MLOps with R</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./mlops_concepts.html" rel="next">
+<link href="./introduction.html" rel="prev">
+<link href="./img/MLOps-favicon.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-2fef5ea3f8957b3e4ecc936fc74692ca.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-c27fdc8e5b00b532d2d5a75ada188648.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-b9e11ad5a37ead2aabff839d95ae3857.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-c27fdc8e5b00b532d2d5a75ada188648.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./introduction.html">Foundations</a></li><li class="breadcrumb-item"><a href="./ml_concepts.html">Machine Learning</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      <img src="./img/MLOps-grey.png" alt="MLOps with R" class="sidebar-logo py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">MLOps with R</a> 
+        <div class="sidebar-tools-main">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Foundations</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./introduction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ml_concepts.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Machine Learning</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mlops_concepts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">MLOps Concepts</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Modeling</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./business_understanding.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Business Understanding</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data_understanding.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Data Understanding</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data_preparation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Data Preparation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Build Model</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./evaluation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Model Evaluation</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">ML Operations</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./deployment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Deployment</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./monitoring.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Monitoring</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">MLOps Use Case</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./case_study_1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Telco Customer Churn</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./case_study_1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Framingham Heart Disease</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./case_study_1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bank Marketing</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul class="collapse">
+  <li><a href="#terminology" id="toc-terminology" class="nav-link active" data-scroll-target="#terminology">Terminology</a></li>
+  <li><a href="#supervised-learning" id="toc-supervised-learning" class="nav-link" data-scroll-target="#supervised-learning">Supervised Learning</a></li>
+  <li><a href="#unsupervised-learning" id="toc-unsupervised-learning" class="nav-link" data-scroll-target="#unsupervised-learning">Unsupervised Learning</a></li>
+  <li><a href="#reinforcement-learning" id="toc-reinforcement-learning" class="nav-link" data-scroll-target="#reinforcement-learning">Reinforcement Learning</a></li>
+  <li><a href="#key-concepts-in-machine-learning" id="toc-key-concepts-in-machine-learning" class="nav-link" data-scroll-target="#key-concepts-in-machine-learning">Key Concepts in Machine Learning</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./introduction.html">Foundations</a></li><li class="breadcrumb-item"><a href="./ml_concepts.html">Machine Learning</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-ml-concepts" class="quarto-section-identifier">Machine Learning</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Machine learning (ML) is a subset of artificial intelligence (AI) that focuses on the development of algorithms and statistical models that enable computers to learn from and make predictions or decisions based on data. Unlike traditional programming, where explicit instructions are provided to perform specific tasks, machine learning allows systems to automatically improve their performance through experience. This is achieved by training models on large datasets, allowing them to identify patterns and relationships within the data. Machine learning can be broadly categorized into three main types: Supervised learning, Unsupervised learning, and Reinforcement learning.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src=".\img/machine-learning-types.png" class="img-fluid figure-img"></p>
+<figcaption>Machine Learning Types</figcaption>
+</figure>
+</div>
+<section id="terminology" class="level2">
+<h2 class="anchored" data-anchor-id="terminology">Terminology</h2>
+<p>Before diving into the types of machine learning, it’s important to understand some key terminology commonly used in the field:</p>
+<p><strong>Data</strong></p>
+<p>The raw information used to train and evaluate machine learning models. This can include structured data (e.g., tables) or unstructured data (e.g., images, text). Data is the foundation of machine learning, as models learn patterns and relationships from the data they are trained on. The quality and quantity of data can significantly impact the performance of machine learning models. Data can be collected from various sources, such as databases, sensors, web scraping, or user interactions. We need <strong>GOOD</strong> data for building a good machine learning model.</p>
+<p><strong>Supervised learning</strong></p>
+<p>A type of machine learning where the model is trained on labeled data, meaning that each input data point is paired with a corresponding output label. The goal is to learn a mapping function from inputs to outputs. Supervised learning is commonly used for tasks such as regression, classification,forecasting and deep learning. This type of learning requires a large amount of labeled data, which can be time-consuming and expensive to obtain. Supervised learning is the most common and widely used type of machine learning and has applications in various fields, including finance, healthcare, marketing, and more.</p>
+<p><strong>Unsupervised learning</strong></p>
+<p>A type of machine learning where the model is trained on unlabeled data, meaning that the input data does not have corresponding output labels. The goal is to identify patterns or structures within the data. This type of learning is useful for tasks such as clustering, dimensionality reduction, and recommendation systems. Unsupervised learning can be more challenging than supervised learning, as there are no predefined labels to guide the learning process. However, it can also be more flexible and adaptable, as it can discover hidden patterns and relationships in the data that may not be apparent through traditional analysis. Unsupervised learning has applications in various fields, including customer segmentation for targeted marketing and recommendation systems in e-commerce.</p>
+<p><strong>Reinforcement learning</strong></p>
+<p>A type of machine learning where an agent learns to make decisions by interacting with an environment. The agent receives feedback in the form of rewards or penalties based on its actions, and the goal is to learn a policy that maximizes the cumulative reward over time. This type of learning is commonly used in applications such as game playing (e.g., AlphaGo), robotics, and autonomous vehicles. Reinforcement learning can be more complex than supervised and unsupervised learning, as it involves learning from trial and error and balancing exploration and exploitation. However, it can also be more powerful, as it can learn to make decisions in dynamic and uncertain environments. Key concepts in reinforcement learning include states, actions, rewards, and policies.</p>
+<p><strong>Algorithm</strong></p>
+<p>A set of rules or instructions that a machine learning model follows to learn from data and make predictions. Machine learning algorithms can be broadly categorized into supervised, unsupervised, and reinforcement learning algorithms. Examples of popular machine learning algorithms include decision trees, random forests, support vector machines (SVM), k-nearest neighbors (KNN), and neural networks. The choice of algorithm depends on the specific problem, data characteristics, and desired outcomes. Different algorithms have different strengths and weaknesses, and selecting the appropriate algorithm is a crucial step in the machine learning process. It is important to understand the underlying principles and assumptions of each algorithm to make informed decisions about their use. So, there are no one-fit-for-all algorithms in machine learning.</p>
+<p><strong>Model</strong></p>
+<p>A mathematical representation of a real-world process that is trained on data to make predictions or decisions. Model is result of training a machine learning algorithm on a dataset. The model learns patterns and relationships within the data and can be used to make predictions on new, unseen data. Models can be evaluated based on their performance using various metrics, such as accuracy, precision, recall, and F1-score. The choice of model depends on the specific problem, data characteristics, and desired outcomes. Different models have different strengths and weaknesses, and selecting the appropriate model is a crucial step in the machine learning process. It is important to understand the underlying principles and assumptions of each model to make informed decisions about their use.</p>
+<p><strong>Training</strong></p>
+<p>The process of feeding data into a machine learning algorithm to learn patterns and relationships. This involves optimizing the model’s parameters to minimize the error between predicted and actual outputs. Training is typically done using a subset of the available data, known as the training set. The goal of training is to create a model that can generalize well to new, unseen data. The training process may involve techniques such as cross-validation, regularization, and hyperparameter tuning to improve model performance and prevent overfitting. Training is a crucial step in the machine learning process, as it directly impacts the model’s ability to make accurate predictions.</p>
+<p><strong>Testing</strong></p>
+<p>The process of evaluating a trained model’s performance on unseen data to assess its generalization ability. This involves using a separate subset of the available data, known as the test set, which was not used during the training process. The goal of testing is to measure how well the model performs on new data and to identify any potential issues, such as overfitting or underfitting. Testing is typically done using various evaluation metrics, such as mean squared error, accuracy, AUC, precision, recall, and F1-score, depending on the specific problem and desired outcomes. Testing is a crucial step in the machine learning process, as it provides insights into the model’s performance and helps guide further improvements.</p>
+<p><strong>Features</strong></p>
+<p>The input variables or attributes used to train a machine learning model. Features can be numerical (e.g., age, income) or categorical. But some algorithms required numerical features only. Term of feature also called by predictor. Feature engineering, which involves selecting, transforming, and creating new features, is a crucial step in the machine learning process. The quality and relevance of features can significantly impact the performance of machine learning models. Techniques such as normalization, standardization, and encoding are often used to preprocess features before training a model. Additionally, feature selection methods can help identify the most important features for a given task, reducing dimensionality and improving model interpretability.</p>
+<p><strong>Labels</strong></p>
+<p>The target output values that the model is trying to predict in supervised learning. Labels can be categorical (e.g., spam or not spam) or continuous (e.g., house prices). Term of label also called by response, outcome, or target. Label’s value depend on the type of supervised learning task, such as classification or regression. Each value are represents labels for individual data for it row. The labels are used during the training process to guide the model in learning the relationship between input features and output targets. The quality and accuracy of labels are crucial for the success of supervised learning, as incorrect or noisy labels can lead to poor model performance. In some cases, obtaining labeled data can be callenging, time-consuming and expensive, which has led to the development of techniques such as semi-supervised learning and active learning to leverage both labeled and unlabeled data.</p>
+<p><strong>Overfitting</strong></p>
+<p>A situation where a model learns the training data too well, capturing noise and outliers, which leads to poor generalization to new data. Techniques such as cross-validation, regularization, and pruning can help mitigate overfitting. Overfitting is one of many challenging problems in machine learning, and it is important to monitor and address it during the model development process.</p>
+<p><strong>Underfitting</strong></p>
+<p>A situation where a model is too simple to capture the underlying patterns in the data, resulting in poor performance on both training and test data. Techniques such as increasing model complexity, adding more features, or using different algorithms can help address underfitting. Underfitting is another challenging problem in machine learning, and it is important to monitor and address it during the model development process.</p>
+<ul>
+<li><strong>Bias-Variance Tradeoff</strong>: The balance between a model’s ability to fit the training data (bias) and its ability to generalize to new data (variance). A model with high bias may underfit, while a model with high variance may overfit.<br>
+</li>
+<li><strong>Regularization</strong>: Techniques used to prevent overfitting by adding a penalty to the model’s complexity, encouraging simpler models that generalize better.<br>
+</li>
+<li><strong>Hyperparameters</strong>: Parameters that are set before the training process and control the learning process of the model.<br>
+</li>
+<li><strong>Cross-validation</strong>: A technique used to assess the generalization performance of a machine learning model by dividing the dataset into multiple subsets (folds) and training the model on different combinations of these subsets.<br>
+</li>
+<li><strong>Evaluation metrics</strong>: Quantitative measures used to assess the performance of a machine learning model, such as accuracy, precision, recall, F1-score, and mean squared error.</li>
+</ul>
+</section>
+<section id="supervised-learning" class="level2">
+<h2 class="anchored" data-anchor-id="supervised-learning">Supervised Learning</h2>
+<p>In supervised learning, the model is trained on a labeled dataset, where each input data point is paired with a corresponding output label. The goal of supervised learning is to learn a mapping function that can predict the output label for new, unseen input data. Common algorithms used in supervised learning include linear regression, logistic regression, decision trees, support vector machines (SVM), and neural networks. Supervised learning is commonly used for tasks such as classification (e.g., spam detection, image recognition) and regression (e.g., predicting house prices, stock prices).</p>
+<section id="types-of-supervised-learning" class="level3">
+<h3 class="anchored" data-anchor-id="types-of-supervised-learning">Types of Supervised Learning</h3>
+<ol type="1">
+<li><strong>Regression</strong></li>
+</ol>
+<p>In regression tasks, the goal is to predict a continuous output value based on the input data. For example, predicting house prices based on features such as size, location, and number of bedrooms. Common algorithms for regression include linear regression, polynomial regression, and ridge regression. There are also another type of regression that include time series called forecasting. Forecasting is the use of statistical models to predict future values based on historical data. Common algorithms for forecasting include ARIMA, Exponential Smoothing, Prophet, and Long-Short Term Memory.</p>
+<ol start="2" type="1">
+<li><strong>Classification</strong></li>
+</ol>
+<p>In classification tasks, the goal is to predict a categorical label for each input data point. For example, classifying emails as spam or not spam, or identifying the species of a flower based on its features. Common algorithms for classification include logistic regression, naive bayes,k-nearest neighbor, linear discriminant, decision trees, random forests, and support vector machines (SVM), XGBoost and Neural networks.</p>
+<p>Common algorithms used in supervised learning are summarized in the table below:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 13%">
+<col style="width: 8%">
+<col style="width: 53%">
+<col style="width: 24%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Algorithm</th>
+<th>Type</th>
+<th>Description</th>
+<th>Example Use Case</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Linear Regression</td>
+<td>Regression</td>
+<td>Models the relationship between a dependent variable and one or more independent variables.</td>
+<td>Predicting house prices, sales forecasting</td>
+</tr>
+<tr class="even">
+<td>Polynomial Regression</td>
+<td>Regression</td>
+<td>Extends linear regression by modeling the relationship as an nth degree polynomial.</td>
+<td>Modeling non-linear relationships</td>
+</tr>
+<tr class="odd">
+<td>Ridge Regression</td>
+<td>Regression</td>
+<td>A regularized version of linear regression that adds a penalty for large coefficients.</td>
+<td>Preventing overfitting in high-dimensional data</td>
+</tr>
+<tr class="even">
+<td>LASSO Regression</td>
+<td>Regression</td>
+<td>Similar to ridge regression but uses L1 regularization, which can lead to sparse models.</td>
+<td>Feature selection in high-dimensional data</td>
+</tr>
+<tr class="odd">
+<td>Logistic Regression</td>
+<td>Classification</td>
+<td>Models the probability of a binary outcome based on input features.</td>
+<td>Spam detection, customer churn prediction</td>
+</tr>
+<tr class="even">
+<td>Linear Discriminant Analysis</td>
+<td>Classification</td>
+<td>A statistical method used to find a linear combination of features that best separates classes.</td>
+<td>Face recognition, medical diagnosis</td>
+</tr>
+<tr class="odd">
+<td>k-Nearest Neighbors</td>
+<td>Both</td>
+<td>Classifies data points based on the majority class of their nearest neighbors.</td>
+<td>Recommender systems, anomaly detection</td>
+</tr>
+<tr class="even">
+<td>Decision Trees</td>
+<td>Both</td>
+<td>A tree-like model that splits data based on feature values to make predictions.</td>
+<td>Fraud detection, credit scoring</td>
+</tr>
+<tr class="odd">
+<td>Random Forest</td>
+<td>Both</td>
+<td>An ensemble of decision trees that improves accuracy and reduces overfitting.</td>
+<td>Customer segmentation, stock price prediction</td>
+</tr>
+<tr class="even">
+<td>XGBoost</td>
+<td>Both</td>
+<td>An optimized gradient boosting algorithm that is efficient and effective for large datasets.</td>
+<td>Competition-winning models, ranking tasks</td>
+</tr>
+<tr class="odd">
+<td>Naive Bayes</td>
+<td>Classification</td>
+<td>A probabilistic classifier based on Bayes’ theorem, assuming independence between features.</td>
+<td>Text classification, sentiment analysis</td>
+</tr>
+<tr class="even">
+<td>Support Vector Machines</td>
+<td>Both</td>
+<td>Finds the optimal hyperplane that separates different classes in the feature space.</td>
+<td>Image recognition, text classification</td>
+</tr>
+<tr class="odd">
+<td>Neural Networks</td>
+<td>Both</td>
+<td>A series of interconnected layers that can model complex relationships in data.</td>
+<td>Image recognition, natural language processing</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="unsupervised-learning" class="level2">
+<h2 class="anchored" data-anchor-id="unsupervised-learning">Unsupervised Learning</h2>
+<p>Unsupervised learning, on the other hand, involves training models on unlabeled data, where the input data does not have corresponding output labels. The goal of unsupervised learning is to identify patterns, structures, or relationships within the data without any prior knowledge of the outcomes. Common algorithms used in unsupervised learning include clustering algorithms (e.g., k-means, hierarchical clustering) and dimensionality reduction techniques (e.g., principal component analysis, t-SNE). Unsupervised learning is often used for tasks such as customer segmentation, anomaly detection, and data visualization.</p>
+<section id="types-of-unsupervised-learning" class="level3">
+<h3 class="anchored" data-anchor-id="types-of-unsupervised-learning">Types of Unsupervised Learning</h3>
+<ul>
+<li><strong>Clustering</strong>: Clustering algorithms group similar data points together based on their features. For example, customer segmentation can be performed using clustering to identify groups of customers with similar purchasing behaviors. Common clustering algorithms include k-means, hierarchical clustering, and DBSCAN.</li>
+<li><strong>Dimensionality Reduction</strong>: Dimensionality reduction techniques are used to reduce the number of features in a dataset while preserving its essential structure. This is particularly useful for visualizing high-dimensional data or improving the performance of machine learning algorithms. Common dimensionality reduction techniques include principal component analysis (PCA) and t-distributed stochastic neighbor embedding (t-SNE).</li>
+<li><strong>Recommender Systems</strong>: Recommender systems are a type of unsupervised learning that aim to provide personalized recommendations to users based on their preferences and behaviors. Common approaches for building recommender systems include collaborative filtering, content-based filtering, and matrix factorization.</li>
+</ul>
+</section>
+</section>
+<section id="reinforcement-learning" class="level2">
+<h2 class="anchored" data-anchor-id="reinforcement-learning">Reinforcement Learning</h2>
+<p>Reinforcement learning is a type of machine learning where an agent learns to make decisions by interacting with an environment. The agent receives feedback in the form of rewards or penalties based on its actions, and the goal is to learn a policy that maximizes the cumulative reward over time. Reinforcement learning is commonly used in applications such as game playing (e.g., AlphaGo), robotics, and autonomous vehicles. Key concepts in reinforcement learning include states, actions, rewards, and policies.</p>
+</section>
+<section id="key-concepts-in-machine-learning" class="level2">
+<h2 class="anchored" data-anchor-id="key-concepts-in-machine-learning">Key Concepts in Machine Learning</h2>
+<p>In addition to the types of machine learning, there are several key concepts that are important to understand when working with machine learning models:</p>
+<ul>
+<li><strong>Training and Testing Data</strong>: In machine learning, the dataset is typically divided into two main subsets: training data and testing data. The training data is used to train the model, while the testing data is used to evaluate the model’s performance on unseen data. This helps to assess the model’s generalization ability and prevent overfitting. A common practice is to use a 70-80% split for training data and 20-30% for testing data. Additionally, a validation set may be used during the training process to tune hyperparameters and select the best model.<br>
+</li>
+<li><strong>Features</strong>: Features are the individual measurable properties or characteristics of the input data that are used to train the model. Feature engineering, which involves selecting, transforming, and creating new features, is a crucial step in the machine learning process.<br>
+</li>
+<li><strong>Labels</strong>: Labels are the target output values that the model is trying to predict in supervised learning. In classification tasks, labels are categorical (e.g., spam or not spam), while in regression tasks, labels are continuous (e.g., house prices).<br>
+</li>
+<li><strong>Algorithms</strong>: Algorithms are the mathematical models and techniques used to learn patterns from data. Different algorithms have different strengths and weaknesses, and the choice of algorithm depends on the specific problem, data characteristics, and desired outcomes.<br>
+</li>
+<li><strong>Model Training</strong>: Model training is the process of feeding the input data and corresponding output labels (in supervised learning) into the machine learning algorithm to learn the underlying patterns and relationships. This involves optimizing the model’s parameters to minimize the error between predicted and actual outputs.<br>
+</li>
+<li><strong>Overfitting and Underfitting</strong>: Overfitting occurs when a model learns the training data too well, capturing noise and outliers, which leads to poor generalization to new data. Underfitting occurs when a model is too simple to capture the underlying patterns in the data, resulting in poor performance on both training and test data. Techniques such as cross-validation, regularization, and pruning can help mitigate overfitting and underfitting.<br>
+</li>
+<li><strong>Evaluation Metrics</strong>: Evaluation metrics are used to assess the performance of machine learning models. Common metrics for classification tasks include accuracy, precision, recall, F1-score, and area under the ROC curve (AUC-ROC). For regression tasks, common metrics include mean absolute error (MAE), mean squared error (MSE), and R-squared. The choice of evaluation metric depends on the specific problem and the desired outcomes.<br>
+</li>
+<li><strong>Hyperparameter Tuning</strong>: Hyperparameters are parameters that are set before the training process and control the learning process of the model. Examples of hyperparameters include learning rate, number of hidden layers in a neural network, and regularization strength. Hyperparameter tuning involves searching for the optimal combination of hyperparameters to improve model performance, often using techniques such as grid search or random search.<br>
+</li>
+<li><strong>Cross-Validation</strong>: Cross-validation is a technique used to assess the generalization performance of a machine learning model. It involves dividing the dataset into multiple subsets (folds) and training the model on different combinations of these subsets while evaluating its performance on the remaining subset. This helps to reduce overfitting and provides a more robust estimate of model performance.<br>
+</li>
+<li><strong>Ensemble Learning</strong>: Ensemble learning involves combining multiple machine learning models to improve overall performance. Common ensemble techniques include bagging (e.g., Random Forest), boosting (e.g., Gradient Boosting, AdaBoost), and stacking. Ensemble methods can help reduce variance and bias, leading to more accurate and robust predictions.<br>
+</li>
+<li><strong>Deep Learning</strong>: Deep learning is a subset of machine learning that focuses on neural networks with multiple layers (deep neural networks). Deep learning has been particularly successful in tasks such as image recognition, natural language processing, and speech recognition. Popular deep learning architectures include convolutional neural networks (CNNs) for image data and recurrent neural networks (RNNs) for sequential data.<br>
+</li>
+<li><strong>Transfer Learning</strong>: Transfer learning involves leveraging pre-trained models on large datasets and fine-tuning them for specific tasks with smaller datasets. This approach can significantly reduce training time and improve performance, especially when data is limited. Transfer learning is commonly used in computer vision and natural language processing tasks.<br>
+</li>
+<li><strong>Data Preprocessing</strong>: Data preprocessing is a crucial step in the machine learning pipeline that involves cleaning, transforming, and preparing the data for model training. This includes handling missing values, encoding categorical variables, scaling numerical features, and splitting the dataset into training and test sets. Proper data preprocessing can significantly impact model performance and generalization.<br>
+</li>
+<li><strong>Model Deployment</strong>: Model deployment is the process of integrating a trained machine learning model into a production environment where it can make predictions on new data. This involves considerations such as scalability, latency, and monitoring to ensure the model performs well in real-world scenarios. Common deployment methods include REST APIs, batch processing, and edge deployment.<br>
+</li>
+<li><strong>Ethics and Fairness</strong>: As machine learning models are increasingly used in decision-making processes, it is essential to consider ethical implications and fairness. This includes addressing biases in the data, ensuring transparency in model decisions, and adhering to regulations and guidelines related to data privacy and security.<br>
+</li>
+<li><strong>Explainability</strong>: Explainability refers to the ability to understand and interpret the decisions made by machine learning models. This is particularly important in high-stakes applications such as healthcare and finance, where stakeholders need to trust and validate model predictions. Techniques for improving explainability include feature importance analysis, SHAP values, and LIME (Local Interpretable Model-agnostic Explanations).<br>
+</li>
+<li><strong>Continuous Learning</strong>: Continuous learning involves updating and retraining machine learning models as new data becomes available. This is particularly important in dynamic environments where data distributions may change over time (concept drift). Continuous learning helps ensure that models remain accurate and relevant in changing conditions.<br>
+</li>
+<li><strong>Data Augmentation</strong>: Data augmentation is a technique used to artificially increase the size of a training dataset by creating modified versions of existing data points. This is particularly useful in scenarios where data is limited, such as image classification tasks. Common data augmentation techniques include rotation, flipping, cropping, and color adjustments. Data augmentation can help improve model generalization and reduce overfitting.<br>
+</li>
+<li><strong>Batch vs.&nbsp;Online Learning</strong>: Batch learning involves training a machine learning model on the entire dataset at once, while online learning involves updating the model incrementally as new data points arrive. Online learning is particularly useful in scenarios where data is continuously generated, such as in streaming applications. The choice between batch and online learning depends on the specific use case and data availability.<br>
+</li>
+<li><strong>Active Learning</strong>: Active learning is a machine learning approach where the model can query a human annotator to label new data points that it is uncertain about. This is particularly useful in scenarios where labeled data is scarce or expensive to obtain. Active learning helps improve model performance by focusing on the most informative data points for training.<br>
+</li>
+<li><strong>Semi-Supervised Learning</strong>: Semi-supervised learning is a hybrid approach that combines both labeled and unlabeled data for training machine learning models. This approach is particularly useful when obtaining labeled data is expensive or time-consuming, while unlabeled data is abundant. Semi-supervised learning can help improve model performance by leveraging the information contained in the unlabeled data.<br>
+</li>
+<li><strong>Curriculum Learning</strong>: Curriculum learning is a training strategy where the model is exposed to easier examples first and gradually introduced to more complex examples. This approach mimics the way humans learn and can help improve model convergence and performance, particularly in deep learning scenarios.<br>
+</li>
+<li><strong>Meta-Learning</strong>: Meta-learning, also known as “learning to learn,” is a machine learning approach where the model learns from multiple tasks and adapts quickly to new tasks with limited data. Meta-learning is particularly useful in scenarios where data for new tasks is scarce, and it can help improve model generalization across different domains.<br>
+</li>
+<li><strong>Federated Learning</strong>: Federated learning is a distributed machine learning approach where models are trained across multiple decentralized devices or servers while keeping the data localized. This approach helps address privacy concerns and reduces the need for data transfer, making it suitable for applications such as mobile devices and IoT.<br>
+</li>
+<li><strong>Self-Supervised Learning</strong>: Self-supervised learning is a machine learning approach where the model learns to predict parts of the input data from other parts, without relying on labeled data. This approach has gained popularity in recent years, particularly in natural language processing and computer vision, as it allows models to learn useful representations from large amounts of unlabeled data.<br>
+</li>
+<li><strong>Catastrophic Forgetting</strong>: Catastrophic forgetting refers to the phenomenon where a machine learning model forgets previously learned information when trained on new data. This is particularly relevant in scenarios involving continual learning or transfer learning. Techniques such as rehearsal, regularization, and architectural changes can help mitigate catastrophic forgetting.<br>
+</li>
+<li><strong>Imbalanced Data</strong>: Imbalanced data refers to situations where the classes in a classification problem are not represented equally, leading to biased model performance. Techniques such as resampling (oversampling or undersampling), synthetic data generation (e.g., SMOTE), and using appropriate evaluation metrics (e.g., precision-recall curve) can help address issues related to imbalanced data.<br>
+</li>
+<li><strong>Multi-Task Learning</strong>: Multi-task learning is a machine learning approach where a single model is trained to perform multiple related tasks simultaneously. This approach can help improve model performance by leveraging shared representations and knowledge across tasks, leading to better generalization and reduced overfitting.<br>
+</li>
+<li><strong>Zero-Shot and Few-Shot Learning</strong>: Zero-shot learning refers to the ability of a model to recognize and classify objects or concepts that it has never seen during training, based on their attributes or relationships to known classes. Few-shot learning, on the other hand, involves training models to learn new tasks with only a few labeled examples. Both approaches are particularly useful in scenarios where data for new classes is scarce or unavailable.<br>
+</li>
+<li><strong>Graph Neural Networks (GNNs)</strong>: Graph neural networks are a type of neural network designed to work with graph-structured data. GNNs can capture the relationships and dependencies between nodes in a graph, making them suitable for tasks such as social network analysis, recommendation systems, and molecular property prediction.<br>
+</li>
+<li><strong>Attention Mechanisms</strong>: Attention mechanisms are techniques used in neural networks to focus on specific parts of the input data when making predictions. Attention mechanisms have been particularly successful in natural language processing tasks, such as machine translation and text summarization, as they allow models to capture long-range dependencies and context.<br>
+</li>
+<li><strong>Generative Models</strong>: Generative models are a class of machine learning models that learn to generate new data samples that resemble the training data. Common generative models include Generative Adversarial Networks (GANs) and Variational Autoencoders (VAEs). Generative models have applications in image synthesis, data augmentation, and unsupervised learning.<br>
+</li>
+<li><strong>Neural Architecture Search (NAS)</strong>: Neural architecture search is an automated process for designing neural network architectures. NAS algorithms search through a predefined space of possible architectures to find the optimal design for a specific task, often leading to improved performance compared to manually designed architectures.</li>
+<li><strong>Explainable AI (XAI)</strong>: Explainable AI refers to techniques and methods that make the decisions and predictions of machine learning models more interpretable and understandable to humans. XAI is particularly important in high-stakes applications where transparency and trust are crucial, such as healthcare and finance. Techniques for explainable AI include rule-based systems, decision trees, and model-agnostic methods like LIME and SHAP.<br>
+</li>
+<li><strong>Hybrid Models</strong>: Hybrid models combine different machine learning techniques or architectures to leverage their strengths and mitigate their weaknesses. For example, a hybrid model might combine a decision tree with a neural network to improve interpretability while maintaining high performance. Hybrid models can be particularly useful in complex tasks that require multiple types of reasoning or representation.<br>
+</li>
+<li><strong>AutoML</strong>: Automated machine learning (AutoML) refers to the use of automated tools and techniques to streamline the process of building, training, and deploying machine learning models. AutoML platforms can help automate tasks such as data preprocessing, feature selection, model selection, and hyperparameter tuning, making it easier for non-experts to develop machine learning solutions.<br>
+</li>
+<li><strong>Data Privacy</strong>: Data privacy is a critical consideration in machine learning, particularly when dealing with sensitive or personal data. Techniques such as differential privacy, federated learning, and secure multi-party computation can help protect data privacy while still enabling effective model training and deployment.<br>
+</li>
+<li><strong>Synthetic Data Generation</strong>: Synthetic data generation involves creating artificial data that mimics the statistical properties of real-world data. This can be useful for augmenting training datasets, testing algorithms, and preserving privacy when sharing data. Techniques for synthetic data generation include generative models like GANs and VAEs, as well as rule-based approaches.<br>
+</li>
+<li><strong>Model Compression</strong>: Model compression techniques aim to reduce the size and complexity of machine learning models while maintaining their performance. This is particularly important for deploying models on resource-constrained devices, such as mobile phones or IoT devices. Common model compression techniques include pruning, quantization, and knowledge distillation.<br>
+</li>
+<li><strong>Time Series Analysis</strong>: Time series analysis involves the study of data points collected or recorded at specific time intervals. Machine learning techniques for time series analysis include autoregressive models, moving averages, and recurrent neural networks (RNNs). Time series analysis is commonly used in applications such as stock price prediction, weather forecasting, and demand forecasting.<br>
+</li>
+<li><strong>Natural Language Processing (NLP)</strong>: Natural language processing is a subfield of machine learning that focuses on the interaction between computers and human language. NLP techniques include text classification, sentiment analysis, named entity recognition, and machine translation. Popular NLP models include transformers, such as BERT and GPT.<br>
+</li>
+<li><strong>Computer Vision</strong>: Computer vision is a subfield of machine learning that focuses on enabling computers to interpret and understand visual information from images or videos. Common computer vision tasks include image classification, object detection, image segmentation, and facial recognition. Popular computer vision models include convolutional neural networks (CNNs) and vision transformers (ViTs).<br>
+</li>
+<li><strong>Recommender Systems</strong>: Recommender systems are machine learning models that provide personalized recommendations to users based on their preferences and behavior. Common techniques used in recommender systems include collaborative filtering, content-based filtering, and matrix factorization. Recommender systems are widely used in e-commerce, streaming services, and social media platforms.<br>
+</li>
+<li><strong>Anomaly Detection</strong>: Anomaly detection involves identifying unusual patterns or outliers in data that do not conform to expected behavior. Machine learning techniques for anomaly detection include clustering, density estimation, and autoencoders. Anomaly detection is commonly used in applications such as fraud detection, network security, and predictive maintenance.<br>
+</li>
+<li><strong>Reinforcement Learning</strong>: Reinforcement learning is a type of machine learning where an agent learns to make decisions by interacting with an environment. The agent receives feedback in the form of rewards or penalties based on its actions, and the goal is to learn a policy that maximizes the cumulative reward over time. Reinforcement learning is commonly used in applications such as game playing (e.g., AlphaGo), robotics, and autonomous vehicles. Key concepts in reinforcement learning include states, actions, rewards, and policies.<br>
+</li>
+<li><strong>Multi-Agent Systems</strong>: Multi-agent systems involve multiple interacting agents that can cooperate or compete to achieve their goals. Machine learning techniques for multi-agent systems include reinforcement learning, game theory, and swarm intelligence. Multi-agent systems have applications in areas such as robotics, traffic management, and distributed problem-solving.<br>
+</li>
+<li><strong>Causal Inference</strong>: Causal inference involves identifying and estimating causal relationships between variables in a dataset. This is particularly important for understanding the impact of interventions and making informed decisions. Machine learning techniques for causal inference include propensity score matching, instrumental variables, and causal graphs.<br>
+</li>
+<li><strong>Bayesian Methods</strong>: Bayesian methods involve using Bayes’ theorem to update the probability of a hypothesis based on new evidence. Bayesian techniques are commonly used in machine learning for tasks such as classification, regression, and clustering. Examples of Bayesian models include Naive Bayes, Bayesian networks, and Gaussian processes.<br>
+</li>
+<li><strong>Evolutionary Algorithms</strong>: Evolutionary algorithms are optimization techniques inspired by the process of natural selection. These algorithms use mechanisms such as mutation, crossover, and selection to evolve a population of candidate solutions over generations. Evolutionary algorithms are commonly used in machine learning for tasks such as hyperparameter tuning and neural architecture search.<br>
+</li>
+<li><strong>Swarm Intelligence</strong>: Swarm intelligence is a collective behavior of decentralized, self-organized systems, typically inspired by biological systems such as ant colonies or bird flocking. Swarm intelligence techniques, such as particle swarm optimization and ant colony optimization, can be used in machine learning for optimization tasks and problem-solving.<br>
+</li>
+<li><strong>Quantum Machine Learning</strong>: Quantum machine learning is an emerging field that combines quantum computing with machine learning techniques. Quantum algorithms, such as quantum support vector machines and quantum neural networks, have the potential to solve certain machine learning problems more efficiently than classical algorithms. However, quantum machine learning is still in its early stages of development and research.<br>
+</li>
+<li><strong>Human-in-the-Loop</strong>: Human-in-the-loop refers to the integration of human expertise and feedback into the machine learning process. This can involve tasks such as data labeling, model validation, and decision-making. Human-in-the-loop approaches can help improve model performance, ensure ethical considerations, and enhance interpretability.<br>
+</li>
+<li><strong>Continual Learning</strong>: Continual learning, also known as lifelong learning, involves training machine learning models to learn from a continuous stream of data while retaining previously acquired knowledge. This is particularly important in dynamic environments where data distributions may change over time (concept drift). Techniques for continual learning include elastic weight consolidation, memory replay, and progressive networks.<br>
+</li>
+<li><strong>Concept Drift</strong>: Concept drift refers to changes in the underlying data distribution over time, which can lead to a decline in model performance if not addressed. Techniques for handling concept drift include online learning, adaptive algorithms, and periodic model retraining. Monitoring model performance and setting up alerts can help detect concept drift in production systems.<br>
+</li>
+<li><strong>Data Lineage</strong>: Data lineage refers to the tracking and documentation of the flow of data through various stages of the machine learning pipeline, from data collection to model deployment. Understanding data lineage is crucial for ensuring data quality, reproducibility, and compliance with regulations. Tools for managing data lineage include data catalogs and metadata management systems.<br>
+</li>
+<li><strong>Data Versioning</strong>: Data versioning involves keeping track of different versions of datasets used in machine learning projects. This is important for reproducibility, collaboration, and auditing purposes. Tools such as DVC (Data Version Control) and Git LFS (Large File Storage) can help manage data versioning effectively.<br>
+</li>
+<li><strong>Model Interpretability</strong>: Model interpretability refers to the ability to understand and explain how a machine learning model makes its predictions. This is particularly important in high-stakes applications where transparency and trust are crucial, such as healthcare and finance. Techniques for improving model interpretability include feature importance analysis, SHAP values, and LIME (Local Interpretable Model-agnostic Explanations).<br>
+</li>
+<li><strong>Model Robustness</strong>: Model robustness refers to the ability of a machine learning model to maintain its performance in the presence of noise, adversarial attacks, or changes in the input data distribution. Techniques for improving model robustness include data augmentation, adversarial training, and regularization. Monitoring model performance in production can help identify and address robustness issues.<br>
+</li>
+<li><strong>Ethical AI</strong>: Ethical AI involves ensuring that machine learning models are developed and deployed in a manner that aligns with ethical principles and societal values. This includes addressing issues such as bias, fairness, transparency, and accountability. Organizations should establish guidelines and frameworks for ethical AI practices to ensure responsible use of machine learning technologies.<br>
+</li>
+<li><strong>Sustainability</strong>: Sustainability in machine learning refers to the consideration of environmental and social impacts associated with the development and deployment of machine learning models. This includes optimizing resource usage, reducing energy consumption, and minimizing the carbon footprint of machine learning workloads. Techniques for promoting sustainability include model compression, efficient algorithms, and leveraging renewable energy sources for data centers.</li>
+<li><strong>Collaboration and Communication</strong>: Effective collaboration and communication among data scientists, machine learning engineers, domain experts, and stakeholders are crucial for the success of machine learning projects. This includes sharing knowledge, documenting processes, and ensuring that all team members have a clear understanding of project goals and requirements. Tools such as version control systems (e.g., Git), project management platforms (e.g., Jira, Trello), and communication tools (e.g., Slack, Microsoft Teams) can facilitate collaboration and communication in machine learning teams.<br>
+</li>
+<li><strong>Continuous Integration and Continuous Deployment (CI/CD)</strong>: CI/CD practices involve automating the process of integrating code changes, testing, and deploying machine learning models. This helps ensure that models can be updated and deployed quickly and safely, reducing the risk of errors and downtime. Tools such as Jenkins, GitHub Actions, and GitLab CI/CD can be used to implement CI/CD pipelines for machine learning projects.</li>
+<li><strong>Monitoring and Logging</strong>: Monitoring and logging are essential for tracking the performance and behavior of machine learning models in production. This includes monitoring key metrics such as accuracy, latency, and resource usage, as well as logging events and errors for troubleshooting purposes. Tools such as Prometheus, Grafana, and ELK Stack (Elasticsearch, Logstash, Kibana) can be used for monitoring and logging in machine learning systems.</li>
+<li><strong>Data Governance</strong>: Data governance involves establishing policies, procedures, and standards for managing data throughout its lifecycle. This includes ensuring data quality, security, privacy, and compliance with regulations. Effective data governance is crucial for building trust in machine learning models and ensuring that they are developed and deployed responsibly. Tools such as data catalogs, metadata management systems, and data quality monitoring platforms can help implement data governance practices.</li>
+<li><strong>Infrastructure Management</strong>: Infrastructure management involves provisioning, configuring, and maintaining the hardware and software resources required for machine learning workloads. This includes managing compute resources (e.g., CPUs, GPUs), storage systems, and networking components. Tools such as Kubernetes, Docker, and Terraform can help automate infrastructure management and ensure scalability and reliability in machine learning systems.</li>
+<li><strong>Security</strong>: Security is a critical consideration in machine learning, particularly when dealing with sensitive or personal data. This includes implementing measures to protect data, models, and infrastructure from unauthorized access, attacks, and breaches. Techniques for enhancing security in machine learning systems include encryption, access control, secure coding practices, and regular security audits. Tools such as Vault, AWS IAM, and Azure Security Center can help manage security in machine learning environments.</li>
+<li><strong>Documentation</strong>: Documentation is essential for ensuring that machine learning projects are understandable, reproducible, and maintainable. This includes documenting code, data sources, model architectures, training processes, and evaluation metrics. Good documentation practices help facilitate collaboration among team members and provide a reference for future work. Tools such as Jupyter Notebooks, Sphinx, and MkDocs can be used to create and manage documentation for machine learning projects.<br>
+</li>
+<li><strong>Experiment Tracking</strong>: Experiment tracking involves keeping a record of different machine learning experiments, including the configurations, hyperparameters, datasets, and results. This helps in comparing different models, understanding the impact of various changes, and ensuring reproducibility. Tools such as MLflow, Weights &amp; Biases, and TensorBoard can be used for experiment tracking in machine learning projects.<br>
+</li>
+<li><strong>Data Ethics</strong>: Data ethics involves considering the ethical implications of data collection, usage, and sharing in machine learning projects. This includes ensuring informed consent, respecting privacy, and avoiding harm to individuals or communities. Organizations should establish guidelines and frameworks for data ethics to ensure responsible handling of data in machine learning applications.<br>
+</li>
+<li><strong>Regulatory Compliance</strong>: Regulatory compliance involves adhering to laws and regulations related to data privacy, security, and usage in machine learning projects. This includes complying with regulations such as GDPR, CCPA, and HIPAA, depending on the jurisdiction and industry. Organizations should establish processes and tools to ensure compliance with relevant regulations throughout the machine learning lifecycle.<br>
+</li>
+<li><strong>Model Lifecycle Management</strong>: Model lifecycle management involves overseeing the entire lifecycle of machine learning models, from development to deployment to retirement. This includes tracking model performance, retraining, and decommissioning outdated models. Effective model lifecycle management helps ensure that models remain accurate, relevant, and compliant with organizational policies and regulations. Tools such as MLflow, DVC, and ModelDB can help manage the model lifecycle in machine learning projects.<br>
+</li>
+<li><strong>Feedback Loops</strong>: Feedback loops involve incorporating user feedback and real-world data into the machine learning process to continuously improve model performance. This can include collecting user ratings, monitoring user interactions, and analyzing model predictions in production. Feedback loops help ensure that models remain relevant and effective in dynamic environments.<br>
+</li>
+<li><strong>Cultural Shift</strong>: Implementing machine learning in an organization often requires a cultural shift towards data-driven decision-making and continuous learning. This involves fostering a culture of experimentation, collaboration, and openness to change. Organizations should invest in training and development programs to build data literacy and machine learning skills among employees.<br>
+</li>
+<li><strong>Agility</strong>: Agility in machine learning involves adopting flexible and adaptive approaches to model development and deployment. This includes using iterative development processes, embracing change, and quickly responding to new data or requirements. Agile methodologies, such as Scrum or Kanban, can be applied to machine learning projects to enhance collaboration and efficiency.<br>
+</li>
+<li><strong>Standardization</strong>: Standardization involves establishing consistent processes, tools, and practices across machine learning projects to ensure efficiency, quality, and reproducibility. This includes standardizing data formats, model architectures, evaluation metrics, and deployment procedures. Standardization helps streamline collaboration among team members and reduces the risk of errors and inconsistencies.<br>
+</li>
+<li><strong>Governance</strong>: Governance in machine learning involves establishing oversight and accountability mechanisms to ensure that machine learning practices align with organizational goals, ethical principles, and regulatory requirements. This includes defining roles and responsibilities, setting policies and standards, and conducting regular audits and reviews. Effective governance helps build trust in machine learning systems and ensures responsible use of technology.<br>
+</li>
+<li><strong>Performance Optimization</strong>: Performance optimization involves improving the efficiency and effectiveness of machine learning models in production. This includes reducing latency, improving throughput, and minimizing resource consumption. Techniques for performance optimization include model pruning, quantization, and using efficient algorithms. Monitoring and profiling tools can help identify performance bottlenecks and guide optimization efforts.<br>
+</li>
+<li><strong>Experimentation</strong>: Experimentation is a key aspect of machine learning that involves testing new ideas, algorithms, and approaches in a controlled manner. This includes designing experiments, running trials, and analyzing results to identify the most effective solutions. A culture of experimentation encourages innovation and continuous improvement in machine learning practices.<br>
+</li>
+<li><strong>Data Quality</strong>: Data quality is a critical factor in the success of machine learning projects. This includes ensuring that data is accurate, complete, consistent, and relevant for the intended task. Techniques for improving data quality include data validation, cleaning, and augmentation. Regular data quality assessments can help identify and address issues that may impact model performance.<br>
+</li>
+<li><strong>Infrastructure as Code (IaC)</strong>: Infrastructure as Code involves using code to manage and provision infrastructure for machine learning workloads. This approach ensures consistency, repeatability, and scalability in infrastructure management. Tools such as Terraform, Ansible, and CloudFormation can be used to implement IaC practices in machine learning environments.<br>
+</li>
+<li><strong>Cross-functional Teams</strong>: Cross-functional teams bring together diverse skills and expertise from different domains to tackle complex machine learning challenges. This includes data scientists, machine learning engineers, domain experts, and operations personnel. Cross-functional collaboration enhances problem-solving capabilities and ensures that machine learning solutions are aligned with business objectives.<br>
+</li>
+<li><strong>Lifecycle Automation</strong>: Lifecycle automation involves automating various aspects of the machine learning lifecycle, from data ingestion to model deployment and monitoring. This helps streamline processes, reduce manual effort, and minimize the risk of errors. Tools such as Apache Airflow, Kubeflow, and MLflow can be used to implement lifecycle automation in machine learning projects.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./introduction.html" class="pagination-link" aria-label="Introduction">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Introduction</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./mlops_concepts.html" class="pagination-link" aria-label="MLOps Concepts">
+        <span class="nav-page-text">MLOps Concepts</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
